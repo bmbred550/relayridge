@@ -42,11 +42,24 @@ This repository is a single self-contained game. Read this before editing.
    leashed to their last ordered anchor. Manual orders override auto;
    Hold stance (Stance button / T) keeps units in place firing/healing in
    range only. Radii and stance defaults live in `GAME_CONFIG`.
-7. **Both missions must keep working.** Mission 1 Relay Ridge
-   (capture-and-hold, daytime) and Mission 2 Harbour Lights (dusk dockyard:
-   destroy 3 depots, then extract at least 3 soldiers; deployment closes
-   when extraction opens). Missions are defined in `GAME_CONFIG`; briefing,
-   HUD, minimap, win/lose, restart, and mission select are mission-aware.
+7. **Both modes must keep working.** Quest Mode: Relay Ridge
+   (capture-and-hold, daytime) and Harbour Lights (dusk dockyard: destroy
+   3 depots, then extract at least 3 soldiers; deployment closes when
+   extraction opens). Campaign Mode: The Long Ridge — push from player HQ
+   through control points A-D (capture rings, flags, frontline tint/line,
+   income per point, forward deployment at held points, defender fallback,
+   counter-attacks that can recapture points and push to the player HQ),
+   then capture the enemy HQ; lose if player HQ falls or the clock ends.
+   Modes/levels are defined in `GAME_CONFIG`; mode select, briefing, HUD,
+   minimap, win/lose, restart, and back navigation are mode-aware.
+8. **Preserve the reviewed UI.** Gold contextual hint bar stating the next
+   action in mouse/touch wording, collapsible on-screen Camera pad
+   (hold-to-pan, zoom, rotate, centre-on-squad, reset), minimap tap/drag
+   camera jump, labelled Menu/Sound/Help buttons, >=44px touch targets,
+   deploy cards with cost/cooldown/affordability, selected panel with
+   ability cooldown and stance, hover cursors, layered Esc, F/H/M keys,
+   and the Field Manual help overlay. HUD must never block battlefield
+   clicks/taps.
 8. **Touch and mouse both matter.** Test deployment (card → tap ground),
    selection, move/attack orders, ability buttons, pause, and camera
    pan/zoom at a phone portrait size as well as desktop. HUD elements must

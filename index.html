@@ -13,7 +13,9 @@
     user-select:none;-webkit-user-select:none;touch-action:none}
   #game{position:fixed;inset:0}
   canvas{display:block}
-  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:40px}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:44px}
+  button:focus-visible{outline:3px solid #ffd97a;outline-offset:2px}
+  button:active{filter:brightness(1.25)}
   .hud{position:fixed;z-index:10}
   /* ---------- top bar ---------- */
   #topbar{top:0;left:0;right:0;display:flex;align-items:stretch;gap:6px;padding:6px 8px;
@@ -22,14 +24,14 @@
   .plate{background:rgba(20,26,20,.82);border:1px solid rgba(196,214,160,.28);border-radius:8px;
     padding:5px 10px;backdrop-filter:blur(3px)}
   #objective{flex:1;min-width:0}
-  #objective .obj-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c8d6a4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #objective .obj-label{font-size:12.5px;letter-spacing:.06em;font-weight:700;text-transform:uppercase;color:#c8d6a4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #objBarWrap{height:10px;background:#2a332a;border-radius:5px;margin-top:3px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
   #objBar{height:100%;width:0%;background:linear-gradient(90deg,#d9a441,#ffd97a);transition:width .3s}
   #objPct{font-weight:700;font-size:15px}
   .stat{text-align:center;min-width:64px}
   .stat .v{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
-  .stat .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#aebfa0}
-  #manpower .v{color:#ffd97a}
+  .stat .k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#aebfa0}
+  #manpower .v{color:#ffd97a} #manpower{min-width:82px} #mpLabel{white-space:nowrap}
   .iconbtn{width:46px;min-width:46px;border-radius:8px;background:rgba(20,26,20,.85);
     border:1px solid rgba(196,214,160,.35);font-size:19px;display:flex;align-items:center;justify-content:center}
   .iconbtn:active,.iconbtn.on{background:#46543a}
@@ -37,15 +39,29 @@
   #pauseBtn.paused{background:#8a5a1d;border-color:#ffd97a;color:#fff}
   #speedBtn{font-size:14px;font-weight:700;width:46px;min-width:46px}
   /* ---------- minimap ---------- */
-  #minimap{top:74px;right:8px;width:104px;height:78px;border:1px solid rgba(196,214,160,.4);
-    border-radius:8px;background:rgba(16,22,16,.8)}
+  #minimap{top:74px;right:8px;width:104px;height:78px;border:1.5px solid rgba(196,214,160,.55);
+    border-radius:8px;background:rgba(16,22,16,.85);cursor:pointer;touch-action:none}
+  #mapLabel{top:154px;right:8px;width:max-content;white-space:nowrap;text-align:center;font-size:10.5px;font-weight:700;
+    color:#dfe8d2;background:rgba(14,18,14,.75);border-radius:0 0 6px 6px;padding:2px 0;pointer-events:none}
   /* ---------- side buttons ---------- */
-  #sideBtns{right:8px;top:162px;display:flex;flex-direction:column;gap:6px}
-  #sideBtns button{width:46px;height:44px;border-radius:8px;background:rgba(20,26,20,.85);
-    border:1px solid rgba(196,214,160,.35);font-size:17px}
+  #sideBtns{right:8px;top:182px;display:flex;flex-direction:column;gap:6px}
+  #sideBtns button{width:60px;min-height:48px;border-radius:8px;background:rgba(20,26,20,.88);
+    border:1px solid rgba(196,214,160,.4);font-size:16px;font-weight:800;line-height:1.1;padding:4px 2px}
+  #sideBtns button span{display:block;font-size:10px;font-weight:700;letter-spacing:.04em;color:#c8d6a4}
+  /* ---------- camera cluster (left) ---------- */
+  #camCluster{left:8px;top:74px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  #camToggle{min-height:44px;padding:6px 12px;border-radius:8px;background:rgba(20,26,20,.9);
+    border:1px solid rgba(196,214,160,.45);font-weight:800;font-size:13.5px}
+  #camPad{display:grid;grid-template-columns:repeat(3,44px);gap:4px;background:rgba(16,22,16,.72);
+    padding:5px;border-radius:10px;border:1px solid rgba(196,214,160,.3)}
+  #camPad button{width:44px;height:44px;min-height:44px;border-radius:8px;background:rgba(32,42,32,.92);
+    border:1px solid rgba(196,214,160,.4);font-size:18px;font-weight:800;padding:0}
+  #camPad button:active,#camPad button.held{background:#5a7350}
+  #camReset{grid-column:1/4;width:auto!important;font-size:12.5px!important}
+  #camCluster.collapsed #camPad{display:none}
   #sideBtns button:active{background:#46543a}
   /* ---------- hint / banner ---------- */
-  #hint{left:50%;transform:translateX(-50%);bottom:196px;max-width:min(92vw,560px);text-align:center;
+  #hint{left:50%;transform:translateX(-50%);top:112px;z-index:12;max-width:min(92vw,560px);text-align:center;
     background:rgba(14,18,14,.94);border:1px solid rgba(255,217,122,.55);color:#ffe9b0;
     padding:7px 14px;border-radius:8px;font-size:14px;pointer-events:none;transition:opacity .4s}
   #banner{left:50%;top:22%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;
@@ -57,22 +73,28 @@
   /* ---------- bottom deck ---------- */
   #deck{left:0;right:0;bottom:0;padding:6px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:linear-gradient(0deg,rgba(12,16,12,.92),rgba(12,16,12,.6) 82%,transparent);
-    display:flex;gap:8px;align-items:stretch;justify-content:center}
+    display:flex;gap:8px;align-items:stretch;justify-content:center;flex-wrap:wrap;pointer-events:none}
+  #deck>*{pointer-events:auto}
+  #contextBar{order:-1;flex:1 1 100%;text-align:center;font-size:14px;font-weight:700;color:#ffe9b0;
+    background:rgba(14,18,14,.9);border:1px solid rgba(255,217,122,.45);border-radius:8px;
+    padding:7px 12px;pointer-events:none;line-height:1.3}
   #cards{display:flex;gap:8px}
-  .card{position:relative;width:134px;border-radius:10px;padding:7px 8px 6px;text-align:left;
-    background:rgba(24,31,24,.92);border:2px solid rgba(196,214,160,.3);overflow:hidden}
+  .card{position:relative;width:140px;border-radius:10px;padding:6px;text-align:left;display:flex;flex-direction:column;
+    background:rgba(24,31,24,.94);border:2px solid rgba(196,214,160,.35);overflow:hidden}
+  .cardMain{flex:1;text-align:left;padding:2px 3px;min-height:44px;width:100%}
+  .card.cant .cost{color:#ff9a7a}
   .card.armed{border-color:#ffd97a;box-shadow:0 0 0 2px rgba(255,217,122,.35),0 0 18px rgba(255,190,60,.35)}
   .card.cant{opacity:.55}
   .card .swatch{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;
     font-size:16px;font-weight:900;color:#10150f;float:left;margin-right:7px}
   .card h3{margin:0;font-size:15px;line-height:1.15}
-  .card .role{font-size:10.5px;color:#b9c9a6;line-height:1.25;clear:both;padding-top:4px;min-height:26px;margin-bottom:32px}
-  .card .cost{font-size:13px;font-weight:800;color:#ffd97a}
+  .card .role{font-size:11px;color:#c4d4ae;line-height:1.3;clear:both;padding-top:4px;min-height:28px}
+  .card .cost{font-size:12.5px;font-weight:800;color:#ffd97a;white-space:nowrap}
   .card .key{position:absolute;top:5px;right:7px;font-size:10px;color:#93a884;border:1px solid #4a5a42;
     border-radius:4px;padding:0 4px}
   .card .cd{position:absolute;left:0;bottom:0;height:4px;background:#ffd97a;width:0%}
-  .quick{position:absolute;right:6px;bottom:6px;min-height:34px;padding:2px 9px;border-radius:6px;
-    background:#3d4f33;border:1px solid #71875e;font-size:12px;font-weight:700}
+  .quick{width:100%;min-height:44px;margin-top:5px;padding:4px 6px;border-radius:7px;
+    background:#3d4f33;border:1px solid #71875e;font-size:12.5px;font-weight:800}
   .quick:active{background:#5a7350}
   /* selected panel */
   #selPanel{width:224px;border-radius:10px;padding:7px 10px;background:rgba(24,31,24,.92);
@@ -80,7 +102,7 @@
   #selTitle{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #selHpWrap{height:8px;background:#2a332a;border-radius:4px;overflow:hidden}
   #selHp{height:100%;width:100%;background:#7ec850;transition:width .2s}
-  #selInfo{font-size:11.5px;color:#b9c9a6;min-height:15px}
+  #selInfo{font-size:12px;color:#b9c9a6;min-height:15px}
   .selRow{display:flex;gap:6px}
   #abilityBtn{flex:1.4;min-height:44px;border-radius:8px;background:#7a5514;border:1px solid #ffd97a;
     font-weight:800;font-size:12.5px;position:relative;overflow:hidden;line-height:1.15}
@@ -89,8 +111,8 @@
   #abilityBtn span{position:relative;z-index:1}
   #advanceBtn{flex:1;min-height:44px;border-radius:8px;background:#3d4f33;border:1px solid #71875e;
     font-weight:700;font-size:13px}
-  #allBtn{flex:1;min-height:34px;border-radius:8px;background:#2c382a;border:1px solid #54684c;font-size:12.5px;font-weight:700}
-  #stanceBtn{flex:1;min-height:34px;border-radius:8px;background:#2c382a;border:1px solid #54684c;font-size:12.5px;font-weight:700}
+  #allBtn{flex:1;min-height:44px;border-radius:8px;background:#2c382a;border:1px solid #54684c;font-size:12.5px;font-weight:700}
+  #stanceBtn{flex:1;min-height:44px;border-radius:8px;background:#2c382a;border:1px solid #54684c;font-size:12.5px;font-weight:700}
   #stanceBtn.hold{background:#5c4a1d;border-color:#ffd97a}
   /* box select */
   #boxSel{position:fixed;z-index:9;border:1.5px solid #ffd97a;background:rgba(255,217,122,.14);display:none;pointer-events:none}
@@ -134,12 +156,23 @@
   .missionCard.harbour.sel{border-color:#7fd4e8;background:#24344a;box-shadow:0 0 0 2px rgba(127,212,232,.3)}
   @media (max-width:640px){.missionCards{grid-template-columns:1fr 1fr;gap:6px}
     .missionCard{padding:8px 9px}.missionCard b{font-size:13.5px}.missionCard .mobj{font-size:11px}}
+  .modeCards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .modeCard{text-align:left;border-radius:12px;padding:16px 14px;background:#232e22;border:2px solid #4a5f42;line-height:1.45;min-height:110px}
+  .modeCard b{font-size:21px;display:block;color:#f3e9c8}
+  .modeCard .mdesc{font-size:13.5px;color:#dfe8d2;display:block;margin-top:5px}
+  .modeCard .mtag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#ffd97a;font-weight:800}
+  .modeCard.campaign{background:#2c2a20;border-color:#8a6a2e}
+  .modeCard:active{border-color:#ffd97a}
+  .backBtn{min-height:44px;padding:6px 14px;border-radius:8px;background:#2c382a;border:1px solid #54684c;font-weight:800;font-size:13.5px;margin-bottom:8px}
+  .missionCard.campaign{background:#2c2a20;border-color:#8a6a2e}
+  .missionCard.campaign.sel{border-color:#ffd97a;background:#3a3524}
+  @media (max-width:640px){.modeCards{grid-template-columns:1fr}.modeCard{min-height:0;padding:12px}.modeCard b{font-size:18px}}
   #endOverlay{display:none}
   #helpOverlay{display:none}
   @media (max-width:640px){
-    .stat{min-width:46px;padding:4px 4px}.stat .v{font-size:14px}
+    .stat{min-width:46px;padding:4px 4px}.stat .v{font-size:14px} #manpower{min-width:66px} #mpLabel{font-size:9px}
     #enemyStat{display:none}
-    #speedBtn{width:38px;min-width:38px}
+    #speedBtn{width:44px;min-width:44px}
     #pauseBtn{width:44px;min-width:44px}
     .sheet{padding:14px 16px}
     .sheet h1{font-size:30px}
@@ -152,31 +185,41 @@
     .unitRow b{font-size:11.5px}
     .bigBtn{min-height:48px;margin-top:10px;font-size:16px}
     .fine{display:none}
-    #objective .obj-label{font-size:10px;letter-spacing:.05em}
-    .obj-word{display:none}
-    #objState{display:none}
+    #objective .obj-label{font-size:11px;letter-spacing:.02em;white-space:normal;line-height:1.25}
     #objPct{font-size:13px}
     #minimap{width:78px;height:58px;top:66px}
-    #sideBtns{top:132px}
+    #sideBtns{top:150px} #sideBtns button{width:54px}
     #deck{flex-wrap:wrap;justify-content:center}
-    .card{width:calc(33.3vw - 12px);max-width:118px;padding:6px;display:flex;flex-direction:column;align-items:stretch}
+    #cards{width:100%;justify-content:center} .card{flex:1 1 0;max-width:150px;padding:5px}
     .card .swatch{display:none}
     .card .key{display:none}
     .card h3{font-size:12.5px;white-space:nowrap}
     .card .cost{font-size:12px}
-    .quick{position:static;margin-top:5px;text-align:center;padding:4px 2px}
+    .quick{margin-top:4px;padding:4px 2px;font-size:11.5px}
     .card .role{display:none}
     .card h3{font-size:13px}
     #selPanel{width:100%;max-width:380px;flex-direction:row;align-items:center;flex-wrap:wrap}
     #selTitle{flex:1 1 90px}
     #selHpWrap{flex:1 1 70px}
-    #selInfo{display:none}
+    #selInfo{flex:1 1 100%;font-size:11.5px;min-height:0}
     .selRow{flex:2 1 190px}
     #allBtn{flex:1 1 80px;min-height:44px}
     #stanceBtn{flex:1 1 80px;min-height:44px}
-    #hint{bottom:238px;font-size:13px}
+    #hint{top:104px;font-size:13px;width:92vw} #contextBar{font-size:12.5px;padding:6px 8px} #camCluster{top:66px}
     .unitRows{grid-template-columns:1fr}
     .unitRow{padding:7px 10px}
+  }
+  @media (max-height:520px) and (orientation:landscape){
+    #deck{flex-wrap:wrap;padding-top:3px;gap:5px}
+    #contextBar{font-size:12px;padding:4px 8px}
+    .card{width:112px;padding:4px} .card .role{display:none} .quick{min-height:40px;margin-top:3px}
+    #selPanel{width:308px;padding:5px 8px;flex-direction:row;flex-wrap:wrap;align-items:center}
+    #selTitle{flex:1 1 110px} #selHpWrap{flex:1 1 80px} #selInfo{display:none}
+    .selRow{flex:1 1 140px} #abilityBtn,#advanceBtn,#allBtn,#stanceBtn{min-height:40px}
+    #minimap{width:84px!important;height:63px!important;top:62px} #mapLabel{display:none}
+    #sideBtns{top:132px} #sideBtns button{min-height:42px;width:54px}
+    #camCluster{top:62px} #camPad{grid-template-columns:repeat(3,40px)} #camPad button{width:40px;height:40px;min-height:40px}
+    #hint{top:64px} .sheet{max-height:96vh}
   }
 </style>
 </head>
@@ -190,21 +233,34 @@
     <div class="obj-label"><span class="obj-word" id="objWord">Relay capture </span><span id="objPct">0%</span> <span id="objState"></span></div>
     <div id="objBarWrap"><div id="objBar"></div></div>
   </div>
-  <div class="plate stat" id="manpower"><div class="v" id="mpVal">190</div><div class="k">Manpower</div></div>
+  <div class="plate stat" id="manpower"><div class="v" id="mpVal">190</div><div class="k" id="mpLabel">Manpower</div></div>
   <div class="plate stat" id="enemyStat"><div class="v" id="enemyVal">–</div><div class="k">Enemies</div></div>
   <div class="plate stat"><div class="v" id="timeVal">6:00</div><div class="k">Time</div></div>
-  <button class="iconbtn" id="speedBtn" title="Game speed" aria-label="Game speed">1×</button>
-  <button class="iconbtn" id="pauseBtn" title="Pause (Space)" aria-label="Pause">❚❚</button>
+  <button class="iconbtn" id="speedBtn" title="Game speed: tap to cycle 0.5× / 1× / 2×" aria-label="Game speed, tap to cycle">1×</button>
+  <button class="iconbtn" id="pauseBtn" title="Pause / resume (Space or P) — orders still work while paused" aria-label="Pause or resume">❚❚</button>
 </div>
 
-<canvas class="hud" id="minimap" width="208" height="156"></canvas>
+<canvas class="hud" id="minimap" width="208" height="156" title="Minimap — click or tap to jump the camera there" aria-label="Minimap, tap to move camera"></canvas>
+<div class="hud" id="mapLabel">MAP · tap to jump</div>
 <div class="hud" id="sideBtns">
-  <button id="missionsBtn" title="Mission select" aria-label="Mission select">☰</button>
-  <button id="camBtn" title="Reset camera" aria-label="Reset camera">⌂</button>
-  <button id="rotLBtn" title="Rotate camera left" aria-label="Rotate camera left">⟲</button>
-  <button id="rotRBtn" title="Rotate camera right" aria-label="Rotate camera right">⟳</button>
-  <button id="muteBtn" title="Sound on/off" aria-label="Sound on/off">♪</button>
-  <button id="helpBtn" title="Help" aria-label="Help">?</button>
+  <button id="missionsBtn" title="Mode & mission select" aria-label="Mode and mission select">☰<span>Menu</span></button>
+  <button id="muteBtn" title="Sound on/off (M)" aria-label="Sound on or off">♪<span>Sound</span></button>
+  <button id="helpBtn" title="Help & controls (H)" aria-label="Help and controls">?<span>Help</span></button>
+</div>
+<div class="hud" id="camCluster">
+  <button id="camToggle" title="Show / hide camera controls" aria-label="Show or hide camera controls" aria-expanded="true">📷 Camera ▾</button>
+  <div id="camPad" role="group" aria-label="Camera controls: hold arrows to pan">
+    <button data-cam="rotL" title="Rotate camera left (,)" aria-label="Rotate camera left">⟲</button>
+    <button data-cam="up" title="Pan camera forward (W / ↑) — hold" aria-label="Pan camera forward">↑</button>
+    <button data-cam="rotR" title="Rotate camera right (.)" aria-label="Rotate camera right">⟳</button>
+    <button data-cam="left" title="Pan camera left (A / ←) — hold" aria-label="Pan camera left">←</button>
+    <button data-cam="centre" title="Centre camera on your squad (F)" aria-label="Centre camera on squad">◎</button>
+    <button data-cam="right" title="Pan camera right (D / →) — hold" aria-label="Pan camera right">→</button>
+    <button data-cam="zoomOut" title="Zoom out (−) — hold" aria-label="Zoom out">−</button>
+    <button data-cam="down" title="Pan camera back (S / ↓) — hold" aria-label="Pan camera back">↓</button>
+    <button data-cam="zoomIn" title="Zoom in (+) — hold" aria-label="Zoom in">+</button>
+    <button id="camReset" data-cam="reset" title="Reset camera to the starting view" aria-label="Reset camera">⌂ Reset view</button>
+  </div>
 </div>
 
 <div class="hud" id="pausedTag">PAUSED — ISSUE ORDERS</div>
@@ -212,6 +268,7 @@
 <div class="hud" id="hint" style="opacity:0"></div>
 
 <div class="hud" id="deck">
+  <div id="contextBar" aria-live="polite">Select a mode to begin.</div>
   <div id="cards"></div>
   <div id="selPanel">
     <div id="selTitle">No unit selected</div>
@@ -219,10 +276,10 @@
     <div id="selInfo">Tap a soldier, or Select All.</div>
     <div class="selRow">
       <button id="abilityBtn" disabled><span id="abilityLabel">Ability (Q)</span><div class="cdFill" id="abilityCd"></div></button>
-      <button id="advanceBtn">Advance ▸ Relay</button>
+      <button id="advanceBtn" title="Order selected soldiers (or everyone) toward the objective">Advance ▸ Relay</button>
     </div>
     <div class="selRow">
-      <button id="allBtn">Select All</button>
+      <button id="allBtn" title="Select every soldier (Ctrl+A)">Select All</button>
       <button id="stanceBtn" title="Toggle Auto / Hold stance for selected units (T)">Stance: Auto</button>
     </div>
   </div>
@@ -230,8 +287,27 @@
 
 <div class="overlay" id="briefOverlay">
   <div class="sheet">
+    <div id="modeStep">
+      <h1>RELAY RIDGE</h1>
+      <p>Command healers, gunners and grenadiers in 3D. Pause any time to plan orders, Total-War style. Choose how you want to play:</p>
+      <div class="modeCards" role="group" aria-label="Choose a game mode">
+        <button class="modeCard" id="modeQuest">
+          <span class="mtag">⚑ Quest Mode</span><b>Quests</b>
+          <span class="mdesc">Short, focused missions. Each quest has its own objective — capture the relay, or raid the harbour and extract.</span>
+        </button>
+        <button class="modeCard campaign" id="modeCampaign">
+          <span class="mtag">⚔ Campaign Mode</span><b>Campaign Battle</b>
+          <span class="mdesc">One bigger battle. Push the enemy back point by point, hold the frontline, and take their HQ.</span>
+        </button>
+      </div>
+      <button class="bigBtn" id="resumeBtn" style="display:none">↩ &nbsp;Resume current battle</button>
+      <button class="ghostBtn" id="briefHelpBtn">? &nbsp;How to play — controls</button>
+      <p class="fine" id="modeFine"></p>
+    </div>
+    <div id="levelStep" style="display:none">
+    <button class="backBtn" id="backToModesBtn">← Modes</button>
     <h1 id="briefTitle">RELAY RIDGE</h1>
-    <div class="missionCards" role="group" aria-label="Choose a mission">
+    <div class="missionCards" id="questCards" role="group" aria-label="Choose a quest">
       <button class="missionCard sel" id="card-ridge" data-mission="ridge">
         <span class="mset">Mission 1 · Daytime ridge</span><b>Relay Ridge</b>
         <span class="mobj">Capture &amp; hold the relay ring to 100%.</span>
@@ -241,6 +317,13 @@
         <span class="mset">Mission 2 · Dusk harbour</span><b>Harbour Lights</b>
         <span class="mobj">Destroy 3 supply depots, then extract your squad.</span>
         <span class="mdiff">Difficulty ★★★ · 7:00</span>
+      </button>
+    </div>
+    <div class="missionCards" id="campaignCards" role="group" aria-label="Choose a campaign battle" style="display:none;grid-template-columns:1fr">
+      <button class="missionCard campaign" id="card-campaign" data-mission="campaign">
+        <span class="mset">Campaign battle · The Long Ridge</span><b>⚔ The Long Ridge</b>
+        <span class="mobj">Push north: capture A Village → B Crossroads → C Hilltop → D Depot, then take the enemy HQ. Captured points raise income and let you deploy forward — but the enemy counter-attacks to retake them.</span>
+        <span class="mdiff">Difficulty ★★★ · about 8–12 min · 12:00 limit</span>
       </button>
     </div>
     <p class="mission" id="briefMission"></p>
@@ -253,9 +336,10 @@
     <ul id="briefControls"></ul>
     <div class="sheetActions">
       <button class="bigBtn" id="startBtn">▶ &nbsp;Start Mission</button>
-      <button class="ghostBtn" id="resumeBtn" style="display:none">↩ &nbsp;Resume current mission</button>
+      <button class="ghostBtn" id="levelHelpBtn">? &nbsp;Controls &amp; help</button>
     </div>
     <p class="fine" id="briefFine"></p>
+    </div>
   </div>
 </div>
 
@@ -265,7 +349,8 @@
     <p id="endText"></p>
     <p id="endStats" style="font-variant-numeric:tabular-nums"></p>
     <button class="bigBtn" id="restartBtn">↻ &nbsp;Play Again</button>
-    <button class="ghostBtn" id="endMissionsBtn">☰ &nbsp;Change Mission</button>
+    <button class="ghostBtn" id="endMissionsBtn">☰ &nbsp;Back to Levels</button>
+    <button class="ghostBtn" id="endModesBtn">⚑ &nbsp;Back to Mode Select</button>
   </div>
 </div>
 
@@ -278,17 +363,18 @@
     <ul>
       <li><b>Left-click</b> a soldier to select · <b>Shift+left-click</b> adds/removes · <b>left-drag</b> box-selects · left-click empty ground deselects.</li>
       <li><b>Right-click ground</b> to move there — a dotted green line shows each soldier's route. <b>Right-click an enemy</b> (or a depot) to attack — red line.</li>
-      <li><b>Right-drag</b> pans the camera (a drag never issues an order). Deploy: click a card, then left-click the blue zone.</li>
+      <li><b>Right-drag</b> pans the camera (a drag past a few pixels never issues an order; a right-<i>click</i> without dragging is the order). Deploy: click a card, then left-click a blue deployment area. <b>Esc</b> / right-click cancels deploying or ability targeting; Esc again deselects.</li>
     </ul>
     <h2>Orders — touch</h2>
     <ul>
       <li>Tap a soldier to select, then tap ground to move or tap an enemy to attack. The dotted line shows the route.</li>
-      <li>Tap a card, then tap the blue zone to deploy. One-finger drag pans, pinch zooms.</li>
+      <li>Tap a card, then tap a blue deployment area to deploy (or use <b>+ Quick</b>). A tap orders; a one-finger <i>drag</i> pans instead — the game tells them apart by how far your finger moves. Two fingers: pinch to zoom, drag together to pan.</li>
     </ul>
     <ul>
       <li>Ability button or Q. Grenadier then needs a click/tap on the target area.</li>
       <li>Pause (Space / ❚❚) freezes the battle but not your orders — queued orders show their lines. Speed button cycles 0.5× / 1× / 2×.</li>
-      <li>☰ button returns to mission select.</li>
+      <li>☰ Menu returns to mode / level select. The gold bar above the unit cards always tells you what to do next.</li>
+      <li>Keys: <b>1/2/3</b> deploy cards · <b>Q</b> ability · <b>T</b> stance · <b>Space/P</b> pause · <b>F</b> centre on squad · <b>H</b> help · <b>M</b> mute · <b>Ctrl+A</b> select all.</li>
     </ul>
     <h2>Auto stance &amp; Hold</h2>
     <ul>
@@ -297,11 +383,18 @@
       <li><b>Hold:</b> select soldiers, press <b>Stance</b> button or <b>T</b>. They stay put and only fire/heal targets already in range. Press again for Auto. The panel shows the current stance.</li>
       <li>Your order lines are bright (green move / red attack). Auto movement shows a faint line, only on selected soldiers.</li>
     </ul>
-    <h2>Camera</h2>
+    <h2>Camera — moving the screen</h2>
     <ul>
-      <li>Touch: one-finger drag pans, pinch zooms, ⟲ ⟳ rotate, ⌂ reset.</li>
-      <li>Mouse: left-drag box-selects, right-drag pans, wheel zooms, Alt+drag rotates. A right-<i>click</i> (no drag) is an order, never a camera move.</li>
-      <li>Keys: WASD / arrows pan · , and . rotate · + / − zoom.</li>
+      <li><b>📷 Camera pad</b> (top-left, tap to collapse): hold ↑ ↓ ← → to pan, + / − to zoom, ⟲ ⟳ rotate, ◎ centres on your squad, ⌂ resets the view. Works with mouse and touch.</li>
+      <li><b>Minimap</b> (top-right): click / tap / drag on it to jump the camera there. The white box is your current view.</li>
+      <li>Touch: one-finger drag pans, pinch zooms, two-finger drag pans.</li>
+      <li>Mouse: right-drag pans, wheel zooms, Alt+drag rotates. Left-drag box-selects soldiers (it never moves the camera).</li>
+      <li>Keys: WASD / arrows pan · , and . rotate · + / − zoom · F centre on squad. The camera is fenced to the battlefield, so you can't get lost — ⌂ always brings you home.</li>
+    </ul>
+    <h2>Modes</h2>
+    <ul>
+      <li><b>⚑ Quest Mode:</b> short missions, each with its own objective (capture the relay; destroy depots and extract).</li>
+      <li><b>⚔ Campaign Mode:</b> one long push. Capture A → B → C → D in the rings, then the enemy HQ. Each point you hold raises manpower income and lets you deploy reinforcements there (blue ring). Enemies counter-attack and can retake points — and push on toward <i>your</i> HQ. Lose if your HQ falls or the 12:00 clock runs out.</li>
     </ul>
     <h2>Enemies</h2>
     <ul>
@@ -309,7 +402,7 @@
       <li><b>Rushers</b> sprint at your line — suppress them with gunners.</li>
       <li><b>The Heavy</b> is slow and tough. Focus fire, keep the healer close.</li>
     </ul>
-    <button class="bigBtn" id="helpCloseBtn">Back to Battle</button>
+    <div class="sheetActions"><button class="bigBtn" id="helpCloseBtn">Back</button></div>
   </div>
 </div>
 
@@ -5016,12 +5109,19 @@ const GAME_CONFIG = {
     mapHalfX: 42, mapHalfZ: 30,
     wavesAtCapture: [35, 70],  // % thresholds that trigger counter-attacks
   },
-  /* Both quests live here — add a third entry + a world builder to extend.
+  /* QUEST MODE (mode:'quest') = short missions, each its own objective:
      type 'capture' = hold the ring; type 'demolition' = destroy every depot
-     in `depots`, then extract `extractRequired` soldiers to the zone. */
+     in `depots`, then extract `extractRequired` soldiers to the zone.
+     CAMPAIGN MODE (mode:'campaign', type:'campaign') = one long push:
+     capture every point in `points` (south -> north), then capture the
+     enemy HQ. Held points raise income and open forward deployment
+     (blue ring); counter-attack waves try to retake them and can push
+     on to the player HQ. Add a battle = add an entry here + a world
+     builder + a card on the level-select screen. */
   missions: {
     ridge: {
-      name: 'Relay Ridge', type: 'capture', difficulty: '★★☆',
+      name: 'Relay Ridge', mode: 'quest', type: 'capture', difficulty: '★★☆',
+      mapHalfX: 42, mapHalfZ: 30, camHome: { x: 0, z: 4, dist: 48 },
       setting: 'Daytime ridge',
       briefing: '<b>Mission:</b> take the relay on the ridge. Move your soldiers into the glowing ring and hold it until capture reaches 100% — before the 6:00 timer runs out. Expect counter-attacks at 35% and 70%.',
       objectiveLabel: 'Relay capture ', advanceLabel: 'Advance ▸ Relay',
@@ -5032,7 +5132,8 @@ const GAME_CONFIG = {
       sunColor: 0xfff0d0, sunInt: 2.1, sunPos: [-38,52,22],
     },
     harbour: {
-      name: 'Harbour Lights', type: 'demolition', difficulty: '★★★',
+      name: 'Harbour Lights', mode: 'quest', type: 'demolition', difficulty: '★★★',
+      mapHalfX: 42, mapHalfZ: 30, camHome: { x: 0, z: 4, dist: 48 },
       setting: 'Dusk harbour',
       briefing: '<b>Mission:</b> at dusk, slip into the harbour and destroy all <b>3 supply depots</b> (orange fuel stores, west / centre / east). Each depot that falls brings reinforcements. Then get at least <b>3 soldiers</b> to the cyan <b>extraction boat</b> in the south-east — deployment closes once extraction opens, so keep your squad alive. 7:00 on the clock.',
       objectiveLabel: 'Depots ', advanceLabel: 'Advance ▸ Depot',
@@ -5044,6 +5145,40 @@ const GAME_CONFIG = {
       sky: 0x2c3a55, fog: 0x35455e, fogNear: 70, fogFar: 190,
       hemiSky: 0x8fb4d8, hemiGround: 0x2c3440, hemiInt: 0.75,
       sunColor: 0xff9a55, sunInt: 1.15, sunPos: [-55,26,-30],
+    },
+    campaign: {
+      name: 'The Long Ridge', mode: 'campaign', type: 'campaign', difficulty: '★★★',
+      setting: 'Campaign battle · dawn push north',
+      briefing: '<b>Campaign:</b> push north up the Long Ridge. Capture <b>A Village → B Crossroads → C Hilltop → D Depot</b> by holding each ring, then capture the <b>enemy HQ</b> at the far end. Every point you hold <b>raises manpower income</b> and opens a <b>blue deployment ring</b> there, so reinforcements arrive at the front. Expect a <b>counter-attack</b> after each capture — abandoned points can be retaken, and a breakthrough can push on to <b>your HQ</b> in the south. Lose if your HQ falls or the 12:00 clock runs out.',
+      objectiveLabel: 'Points ', advanceLabel: 'Advance ▸ Point',
+      timeLimitSec: 720, startManpower: 280, regenPerSec: 2.2,
+      incomePerPoint: 0.75, maxManpower: 460, maxUnits: 16,
+      mapHalfX: 34, mapHalfZ: 62, camHome: { x: 0, z: 40, dist: 54 },
+      startUnits: [['gunner',-4,47],['healer',0.5,49],['grenadier',4.5,47],['gunner',-8.5,49.5]],
+      captureRatePerUnit: 2.9, enemyCaptureRatePerUnit: 2.3, counterDelaySec: 14,
+      playerHQ: { x: 0, z: 54, radius: 8, label: 'Your HQ' },
+      enemyHQ:  { x: 0, z: -54, radius: 8.5, label: 'Enemy HQ' },
+      points: [
+        { id:'A', name:'A Village',    x:-4, z: 32, radius:8,
+          defenders:[['rifle',-8,28],['rifle',0,27.5],['rusher',-4,25]] },
+        { id:'B', name:'B Crossroads', x: 5, z: 12, radius:8,
+          defenders:[['rifle',1,7.5],['rifle',9,7],['rifle',5,16.5],['rusher',5,5]] },
+        { id:'C', name:'C Hilltop',    x:-5, z:-10, radius:8,
+          defenders:[['rifle',-9,-14.5],['rifle',-1,-15],['rifle',-5,-5.5],['rusher',-11,-8],['rusher',1,-9]] },
+        { id:'D', name:'D Depot',      x: 4, z:-32, radius:8,
+          defenders:[['rifle',0,-36.5],['rifle',8,-36],['rifle',4,-27.5],['rusher',-2,-30],['rusher',10,-31],['heavy',4,-38]] },
+      ],
+      hqDefenders:[['rifle',-5,-50],['rifle',5,-50],['rifle',0,-58],['rusher',-8,-52],['rusher',8,-52],['heavy',0,-52]],
+      // counter-attack composition by how many points the player holds
+      counterWaves: {
+        1:['rusher','rusher','rifle'],
+        2:['rusher','rusher','rifle','rifle'],
+        3:['rusher','rusher','rusher','rifle','rifle'],
+        4:['rusher','rusher','rifle','rifle','heavy'],
+      },
+      sky: 0xb4c8c2, fog: 0xb9c6ac, fogNear: 95, fogFar: 230,
+      hemiSky: 0xffe8c8, hemiGround: 0x66784c, hemiInt: 1.15,
+      sunColor: 0xffd9a0, sunInt: 2.0, sunPos: [42,34,30],
     },
   },
   economy: {
@@ -5089,6 +5224,12 @@ window.addEventListener('error', e => {
 });
 
 const CFG = GAME_CONFIG;
+/* Per-mission map bounds / caps (campaign map is longer than quest maps).
+   M() is defined with the game state below; these run after boot. */
+const MAPX = () => (CFG.missions[S.missionId].mapHalfX || CFG.mission.mapHalfX);
+const MAPZ = () => (CFG.missions[S.missionId].mapHalfZ || CFG.mission.mapHalfZ);
+const MAXUNITS = () => (CFG.missions[S.missionId].maxUnits || CFG.economy.maxUnits);
+const MAXMP = () => (CFG.missions[S.missionId].maxManpower || CFG.economy.maxManpower);
 const $ = id => document.getElementById(id);
 const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp = (a,b,t)=>a+(b-a)*t;
@@ -5113,10 +5254,12 @@ scene.fog = new THREE.Fog(CFG.colors.fog, 90, 210);
 const camera = new THREE.PerspectiveCamera(50, 1, 0.5, 400);
 const cam = { target: V3(0,0,4), yaw: 0, dist: 48, pitch: 0.84 };
 const CAM_HOME = { target: V3(0,0,4), yaw: 0, dist: 48 };
+function camHome(){ const h=M().camHome||{x:0,z:4,dist:48};
+  cam.target.set(h.x,0,h.z); cam.yaw=0; cam.dist=h.dist; }
 function applyCamera(){
-  cam.dist = clamp(cam.dist, 24, 78);
-  cam.target.x = clamp(cam.target.x, -CFG.mission.mapHalfX, CFG.mission.mapHalfX);
-  cam.target.z = clamp(cam.target.z, -CFG.mission.mapHalfZ-4, CFG.mission.mapHalfZ+6);
+  cam.dist = clamp(cam.dist, 22, 86);
+  cam.target.x = clamp(cam.target.x, -MAPX(), MAPX());
+  cam.target.z = clamp(cam.target.z, -MAPZ()-4, MAPZ()+6);
   const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
   camera.position.set(
     cam.target.x + Math.sin(cam.yaw)*cp*cam.dist,
@@ -5131,7 +5274,7 @@ function resize(){
   camera.fov = camera.aspect < 0.8 ? 62 : 50;
   camera.updateProjectionMatrix();
 }
-window.addEventListener('resize', resize); resize();
+window.addEventListener('resize', ()=>{ resize(); if(window.__layoutSide) window.__layoutSide(); }); resize();
 
 const hemi = new THREE.HemisphereLight(0xd8ecff, 0x66784c, 1.2);
 scene.add(hemi);
@@ -5165,11 +5308,11 @@ function cyl(rt,rb,h,color,x=0,y=0,z=0,seg=12){
 }
 
 /* ---------------- battlefields (one group + obstacle list per mission) ---------------- */
-const ridgeGroup=new THREE.Group(), harbourGroup=new THREE.Group();
-scene.add(ridgeGroup,harbourGroup);
+const ridgeGroup=new THREE.Group(), harbourGroup=new THREE.Group(), campaignGroup=new THREE.Group();
+scene.add(ridgeGroup,harbourGroup,campaignGroup);
 let worldGroup=ridgeGroup;
 let obstacles=[];               // active mission's {x,z,r,cover} blockers
-let ridgeObstacles=[], harbourObstacles=[];
+let ridgeObstacles=[], harbourObstacles=[], campaignObstacles=[];
 function addObstacle(x,z,r,cover=true){ obstacles.push({x,z,r,cover}); }
 
 function groundTexture(){
@@ -5635,6 +5778,164 @@ function buildHarbourWorld(){
 }
 
 
+/* ================= Campaign world: The Long Ridge =================
+   Elongated north-south battlefield: player HQ south, enemy HQ north,
+   four named control points up a road spine. Each point is a small
+   fight (houses / crates / sandbags / trees). Flags, rings and the
+   frontline tint change colour as the line moves. */
+let campPoints=[], campHQVis={}, frontLineMesh=null, frontTintMesh=null;
+function campaignGroundTexture(){
+  const c=document.createElement('canvas'); c.width=768; c.height=1280;
+  const g=c.getContext('2d');
+  g.fillStyle='#7c8f5e'; g.fillRect(0,0,768,1280);
+  for(let i=0;i<12000;i++){
+    const shades=['#74865a','#869a66','#6b7e52','#90a46e','#7a8c5e','#a8a06a'];
+    g.fillStyle=shades[(Math.random()*shades.length)|0];
+    g.fillRect(Math.random()*768,Math.random()*1280,rand(2,9),rand(2,9));
+  }
+  // field patches either side of the road
+  const px=x=>(x+44)/88*768, pz=z=>(z+72)/144*1280;
+  for(let i=0;i<26;i++){
+    g.fillStyle='rgba('+(150+Math.random()*40|0)+','+(130+Math.random()*30|0)+',70,'+rand(.15,.32)+')';
+    g.fillRect(px(rand(-40,18)),pz(rand(-66,60)),rand(50,150),rand(40,110));
+  }
+  // road spine: HQ -> A -> B -> C -> D -> enemy HQ
+  const road=[[0,62],[-4,32],[5,12],[-5,-10],[4,-32],[0,-62]];
+  for(const [w,col] of [[40,'#8a7a5c'],[29,'rgba(150,134,100,.9)']]){
+    g.strokeStyle=col; g.lineWidth=w; g.lineCap='round'; g.lineJoin='round';
+    g.beginPath(); g.moveTo(px(road[0][0]),pz(road[0][1]));
+    for(let i=1;i<road.length;i++) g.lineTo(px(road[i][0]),pz(road[i][1]));
+    g.stroke();
+  }
+  const t=new THREE.CanvasTexture(c);
+  t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4;
+  return t;
+}
+function house(x,z,ry,w=6,d=5,color=0xb8a888,roofColor=0x7a4a3a){
+  const g=new THREE.Group();
+  g.add(box(w,3.4,d,color,0,1.7,0,0.95));
+  const roof=new THREE.Mesh(new THREE.CylinderGeometry(0.01,1,1,4,1),mat(roofColor,0.9));
+  roof.scale.set(w*0.78,2.0,d*0.78); roof.rotation.y=Math.PI/4; roof.position.y=4.35;
+  roof.castShadow=roof.receiveShadow=true; g.add(roof);
+  g.add(box(1.1,2.1,0.14,0x4a3826,0,1.05,d/2+0.05));                 // door
+  for(const sx of [-w/4,w/4]){
+    const win=new THREE.Mesh(new THREE.PlaneGeometry(1.0,1.0),
+      new THREE.MeshBasicMaterial({color:0xffe0a0}));
+    win.position.set(sx,2.1,d/2+0.06); g.add(win);
+  }
+  g.position.set(x,0,z); g.rotation.y=ry; worldGroup.add(g);
+  const dx=Math.cos(ry),dz=-Math.sin(ry),n=Math.max(2,Math.round(w/2.4));
+  for(let i=0;i<=n;i++){ const tt=-w/2+w*i/n;
+    addObstacle(x+dx*tt,z+dz*tt,1.9); }
+  return g;
+}
+function flagPole(x,z,scale=1){
+  const g=new THREE.Group();
+  g.add(cyl(0.09*scale,0.13*scale,6.4*scale,0x3a3f42,0,3.2*scale,0,8));
+  const flagMat=new THREE.MeshBasicMaterial({color:0xe0503c,side:THREE.DoubleSide});
+  const flag=new THREE.Mesh(new THREE.PlaneGeometry(2.0*scale,1.15*scale),flagMat);
+  flag.position.set(1.02*scale,5.65*scale,0); g.add(flag);
+  g.add(cyl(0.9*scale,1.15*scale,0.5,0x8a8172,0,0.25,0,10));
+  g.position.set(x,0,z); worldGroup.add(g);
+  addObstacle(x,z,0.9*scale,false);
+  return {group:g,flag,flagMat};
+}
+function pointRing(x,z,radius,color){
+  const ring=new THREE.Mesh(new THREE.RingGeometry(radius-0.45,radius,48),
+    new THREE.MeshBasicMaterial({color,transparent:true,opacity:0.9,side:THREE.DoubleSide,depthWrite:false}));
+  ring.rotation.x=-Math.PI/2; ring.position.set(x,0.06,z); ring.renderOrder=2; worldGroup.add(ring);
+  const fill=new THREE.Mesh(new THREE.CircleGeometry(radius-0.45,48),
+    new THREE.MeshBasicMaterial({color,transparent:true,opacity:0.10,depthWrite:false}));
+  fill.rotation.x=-Math.PI/2; fill.position.set(x,0.045,z); fill.renderOrder=1; worldGroup.add(fill);
+  const deployRing=new THREE.Mesh(new THREE.RingGeometry(radius+0.7,radius+1.15,48),
+    new THREE.MeshBasicMaterial({color:CFG.colors.deployZone,transparent:true,opacity:0.0,side:THREE.DoubleSide,depthWrite:false}));
+  deployRing.rotation.x=-Math.PI/2; deployRing.position.set(x,0.055,z); deployRing.renderOrder=2; worldGroup.add(deployRing);
+  return {ring,fill,deployRing};
+}
+function buildCampaignWorld(){
+  worldGroup=campaignGroup; obstacles=[];
+  const C=CFG.missions.campaign;
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(88,144),
+    new THREE.MeshStandardMaterial({map:campaignGroundTexture(),roughness:1}));
+  ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; worldGroup.add(ground);
+  // distant hills + perimeter trees
+  for(let i=0;i<16;i++){
+    const a=i/16*Math.PI*2+rand(-.1,.1), d=rand(105,145);
+    const hill=new THREE.Mesh(new THREE.ConeGeometry(rand(26,44),rand(14,26),7),mat(0x5d7355,1));
+    hill.position.set(Math.sin(a)*d,0,Math.cos(a)*d-6); worldGroup.add(hill);
+  }
+  for(let z=-66;z<=66;z+=6.5){ tree(-39+rand(-1.5,1.5),z+rand(-1,1),rand(1.1,1.45)); tree(39+rand(-1.5,1.5),z+rand(-1,1),rand(1.1,1.45)); }
+  for(let x=-36;x<=36;x+=6.5){ tree(x+rand(-1,1),-68+rand(-1,1),rand(1.1,1.4)); tree(x+rand(-1,1),68+rand(-1,1),rand(1.1,1.4)); }
+  // territory tint (south of the frontline) + frontline bar
+  frontTintMesh=new THREE.Mesh(new THREE.PlaneGeometry(68,1),
+    new THREE.MeshBasicMaterial({color:0x3f7fbf,transparent:true,opacity:0.10,depthWrite:false}));
+  frontTintMesh.rotation.x=-Math.PI/2; frontTintMesh.position.set(0,0.03,50);
+  frontTintMesh.renderOrder=1; worldGroup.add(frontTintMesh);
+  frontLineMesh=new THREE.Mesh(new THREE.PlaneGeometry(68,0.55),
+    new THREE.MeshBasicMaterial({color:0xffd97a,transparent:true,opacity:0.85,depthWrite:false}));
+  frontLineMesh.rotation.x=-Math.PI/2; frontLineMesh.position.set(0,0.05,42);
+  frontLineMesh.renderOrder=2; worldGroup.add(frontLineMesh);
+  // ---- player HQ (south) ----
+  house(-7,57,0.15,8,6,0xc8b898,0x4a6a52); house(7.5,57.5,-0.1,7,5.5,0xb8a888,0x4a6a52);
+  tent(-13,52,0.5,0x707a52); tent(13,52,-0.4,0x707a52);
+  sandbags(-5,48.5,0.1); sandbags(5,48.5,-0.1); crate(-11,47,0.3,2); crate(11,47,0.7);
+  barrel(-3,51); barrel(3.4,51.4,0x5f6e4a);
+  tree(-20,55,1.2); tree(20,54,1.15); tree(-24,44,1.1); tree(24,45,1.2);
+  const phqFlag=flagPole(C.playerHQ.x,C.playerHQ.z,1.25);
+  phqFlag.flagMat.color.set(0x3f9f5f);
+  const phqRings=pointRing(C.playerHQ.x,C.playerHQ.z,C.playerHQ.radius,0x3f9f5f);
+  phqRings.deployRing.material.opacity=0.8;
+  const phqLabel=textSprite('★ YOUR HQ','#9fe8b0'); phqLabel.position.set(C.playerHQ.x,8.6,C.playerHQ.z); worldGroup.add(phqLabel);
+  campHQVis.player={flag:phqFlag,...phqRings,label:phqLabel};
+  // ---- A Village ----
+  house(-13,35,0.3); house(5,36,-0.25,6.5,5,0xc0a888); house(-12,26,-0.2,5.5,4.5,0xa89878);
+  crate(-6,29,0.4,2); sandbags(1,29.5,0.15); barrel(3,33); wall(-2,38,0.2,7,2.2);
+  tree(11,30,1.15); tree(-19,31,1.2); rock(8,25,1);
+  // between A and B
+  tree(-16,21,1.2); tree(17,20,1.1); rock(-9,19,1.1); crate(12,22,0.6,2); sandbags(-3,21,-0.2); wall(14,16,0.7,7);
+  // ---- B Crossroads ----
+  house(13,15,0.2,6,5,0xb0a090,0x5a4a42); house(-4,8,-0.3,5.5,4.5,0xc8b898);
+  crate(2,9,0.5,2); crate(8.5,9.5,0.1); sandbags(5,15.5,0); barrel(0,13); barrel(10,13.5,0x2e6e8e);
+  wall(-9,14,0.4,8); tree(-15,9,1.2); tree(19,8,1.1); rock(15,19,0.9);
+  // between B and C
+  tree(16,1,1.2); tree(-18,0,1.15); rock(9,-2,1.15); crate(-11,3,0.8,2); sandbags(2,1,0.25); wall(-14,-4,-0.5,7);
+  // ---- C Hilltop ----
+  rock(-11,-13,1.5); rock(2,-14,1.3); rock(-5,-16,1.1);
+  sandbags(-9,-7,0.3); sandbags(-1,-7.5,-0.2); crate(-13,-9,0.4,2); wall(4,-8,0.6,7,2.4);
+  tent(6,-14,0.4,0x7a6a4e); barrel(-2,-12); tree(-19,-12,1.25); tree(13,-11,1.15); tree(10,-4,1.1);
+  // between C and D
+  tree(-17,-21,1.2); tree(18,-22,1.1); crate(11,-19,0.5,2); sandbags(-6,-20,0.15); wall(14,-26,-0.6,7); rock(-12,-25,1);
+  // ---- D Depot ----
+  containerBox(-4,-35,0.1,0xb85c2e,1); containerBox(12,-35,-0.08,0x2e6e8e,2);
+  containerBox(4,-26.5,Math.PI/2,0x3f7a52,1);
+  crate(-3,-29,0.4,2); crate(10,-29,0.9); sandbags(4,-35.5,0); barrel(0,-32.5); barrel(8,-32,0x8a4520);
+  warehouse(-16,-31,Math.PI/2,13,7,0x54463e);
+  tree(20,-29,1.15); tree(-24,-36,1.2);
+  // between D and enemy HQ
+  tree(-15,-43,1.2); tree(16,-44,1.15); wall(-8,-45,0.3,8,2.4); wall(9,-45,-0.3,8,2.4);
+  crate(0,-42,0.5,2); sandbags(-4,-47,0.1); sandbags(5,-47,-0.1); rock(13,-39,1);
+  // ---- enemy HQ (north) ----
+  house(-7.5,-57.5,0.1,8,6,0x9a8a7a,0x6e3428); house(7.5,-57,-0.15,7,5.5,0x8a7a6a,0x6e3428);
+  tent(-13,-52,-0.5,0x6e5a42); tent(13,-52,0.4,0x6e5a42);
+  sandbags(-5,-49.5,-0.1); sandbags(5,-49.5,0.1); crate(-11,-50,0.6,2); crate(11,-50,0.2);
+  barrel(-3,-52.5,0x7a3a2a); barrel(3.4,-52,0x5f6e4a);
+  tree(-20,-55,1.2); tree(20,-54,1.15);
+  const ehqFlag=flagPole(C.enemyHQ.x,C.enemyHQ.z,1.25);
+  const ehqRings=pointRing(C.enemyHQ.x,C.enemyHQ.z,C.enemyHQ.radius,0xe0503c);
+  const ehqLabel=textSprite('★ ENEMY HQ','#ff9a7a'); ehqLabel.position.set(C.enemyHQ.x,8.6,C.enemyHQ.z); worldGroup.add(ehqLabel);
+  campHQVis.enemy={flag:ehqFlag,...ehqRings,label:ehqLabel};
+  // ---- control points: flag + ring + label ----
+  campPoints=C.points.map(def=>{
+    const fl=flagPole(def.x,def.z,1);
+    const rings=pointRing(def.x,def.z,def.radius,0xe0503c);
+    const label=textSprite(def.name.toUpperCase(),'#ffb45e');
+    label.position.set(def.x,7.6,def.z); worldGroup.add(label);
+    return {def,flag:fl,...rings,label};
+  });
+  campaignObstacles=obstacles;
+  worldGroup=ridgeGroup; obstacles=ridgeObstacles;
+}
+
 /* ghost preview + order markers */
 const ghost = new THREE.Group();
 const ghostRing = new THREE.Mesh(new THREE.RingGeometry(0.75,1.0,32),
@@ -5773,11 +6074,16 @@ const S = {
   kills:0, deployed:0, wavesFired:0, contested:false, capturing:false,
   deployMode:null, abilityTargetMode:false,
   deployCds:{healer:0,gunner:0,grenadier:0},
-  hintStep:0, muted:false,
+  hintStep:0, muted:false, unitsLost:0, pointsCaptured:0,
 };
 let units=[], enemies=[], projectiles=[], particles=[], tracers=[], depots=[];
 const M = () => CFG.missions[S.missionId];
 let selectedMission='ridge', resumeMission='ridge';
+let selectedMode='quest';
+/* Campaign runtime state (null in quest mode):
+   points[i] = {owner:'enemy'|'player', progress:0..100 toward player,
+   contested, counterT: seconds until a scheduled counter-attack} */
+let campState=null;
 const IS_TOUCH = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
 let nextId=1;
 const selected = new Set();
@@ -5904,8 +6210,8 @@ function computePath(from,to,depth=0){
   cands.sort((a,b)=>(Math.hypot(a.x-from.x,a.z-from.z)+Math.hypot(to.x-a.x,to.z-a.z))
                    -(Math.hypot(b.x-from.x,b.z-from.z)+Math.hypot(to.x-b.x,to.z-b.z)));
   for(const wp of cands){
-    wp.x=clamp(wp.x,-CFG.mission.mapHalfX,CFG.mission.mapHalfX);
-    wp.z=clamp(wp.z,-CFG.mission.mapHalfZ,CFG.mission.mapHalfZ);
+    wp.x=clamp(wp.x,-MAPX(),MAPX());
+    wp.z=clamp(wp.z,-MAPZ(),MAPZ());
     if(obstacles.some(o=>o!==hit&&Math.hypot(o.x-wp.x,o.z-wp.z)<o.r+0.7)) continue;
     return [...computePath(from,wp,depth+1),...computePath(wp,to,depth+1)];
   }
@@ -5984,6 +6290,188 @@ function spawnHarbourReinforcements(final){
   if(final) makeUnit('enemy','rusher',0,-27).aggro=true;
   banner(final?'⚠ THEY KNOW — RUN FOR THE BOAT':'⚠ HARBOUR REINFORCEMENTS');
   sfx('horn');
+}
+
+/* ---------------- campaign spawns & logic ---------------- */
+function campOwnedCount(){ return campState?campState.points.filter(pt=>pt.owner==='player').length:0; }
+function campIncome(){ const m=M(); return (m.regenPerSec||0)+(m.incomePerPoint||0)*campOwnedCount(); }
+function campNextPointIdx(){ if(!campState) return -1;
+  return campState.points.findIndex(pt=>pt.owner!=='player'); }
+function campFrontZ(){
+  if(!campState) return 42;
+  let front=42; // just north of player HQ deployment
+  campState.points.forEach((pt,i)=>{ if(pt.owner==='player')
+    front=Math.min(front,M().points[i].z-M().points[i].radius); });
+  if(campOwnedCount()===M().points.length) front=M().enemyHQ.z+M().enemyHQ.radius;
+  return front;
+}
+function campObjectiveText(){
+  if(!campState) return '';
+  const m=M(), owned=campOwnedCount();
+  const contestedIdx=campState.points.findIndex(pt=>pt.owner==='player'&&pt.contested);
+  if(campState.playerHQProg>1) return '⚠ YOUR HQ IS BEING CAPTURED — get back south!';
+  if(contestedIdx>=0) return 'Defend '+m.points[contestedIdx].name+' — counter-attack in the ring!';
+  const next=campNextPointIdx();
+  if(next>=0){
+    const pt=campState.points[next];
+    return 'Capture '+m.points[next].name
+      +(pt.progress>1?' · '+Math.floor(pt.progress)+'%':'')
+      +(pt.contested?' · CONTESTED':'');
+  }
+  return 'All points held — capture the ENEMY HQ! ('+Math.floor(campState.enemyHQProg)+'%)';
+}
+function updateCampVisuals(){
+  if(!campState) return;
+  const m=M();
+  campState.points.forEach((pt,i)=>{
+    const vis=campPoints[i]; if(!vis) return;
+    const col=pt.owner==='player'?0x3f9f5f:0xe0503c;
+    vis.flag.flagMat.color.set(pt.contested?0xffd97a:col);
+    vis.ring.material.color.set(pt.contested?0xffd97a:col);
+    vis.fill.material.color.set(col);
+    vis.fill.material.opacity=0.06+0.16*(pt.owner==='player'?1:pt.progress/100);
+    vis.deployRing.material.opacity=pt.owner==='player'?0.8:0;
+  });
+  if(campHQVis.player){
+    campHQVis.player.ring.material.color.set(campState.playerHQProg>1?0xffd97a:0x3f9f5f);
+    campHQVis.player.fill.material.opacity=0.10+0.25*(campState.playerHQProg/100);
+  }
+  if(campHQVis.enemy){
+    const open=campOwnedCount()===m.points.length;
+    campHQVis.enemy.ring.material.color.set(open?0xffd97a:0xe0503c);
+    campHQVis.enemy.fill.material.color.set(open?0xffd97a:0xe0503c);
+    campHQVis.enemy.fill.material.opacity=0.08+0.22*(campState.enemyHQProg/100);
+    campHQVis.enemy.deployRing.material.opacity=0;
+  }
+  const front=campFrontZ(), south=MAPZ();
+  if(frontLineMesh) frontLineMesh.position.z=front;
+  if(frontTintMesh){
+    const len=Math.max(0.1,south-front);
+    frontTintMesh.scale.set(1,len,1);
+    frontTintMesh.position.z=front+len/2;
+  }
+}
+function spawnCampaignEnemies(){
+  const m=M();
+  m.points.forEach((def,i)=>{
+    for(const [type,x,z] of def.defenders){
+      const e=makeUnit('enemy',type,x+rand(-.4,.4),z+rand(-.4,.4));
+      e.campGoal=i; e.campRole='defender';
+    }
+  });
+  for(const [type,x,z] of m.hqDefenders){
+    const e=makeUnit('enemy',type,x+rand(-.4,.4),z+rand(-.4,.4));
+    e.campGoal='ehq'; e.campRole='defender';
+  }
+}
+function campGoalPos(e){
+  const m=M();
+  if(e.campGoal==='ehq') return m.enemyHQ;
+  if(e.campGoal==='phq') return m.playerHQ;
+  const def=m.points[e.campGoal]; return def||m.enemyHQ;
+}
+/* After a point flips, retarget surviving enemies:
+   defenders of a captured point fall back north; counter-attackers
+   who retook a point push on south to the next held point / player HQ. */
+function campRetargetEnemies(flippedIdx,toPlayer){
+  const m=M();
+  for(const e of alive(enemies)){
+    if(toPlayer && e.campGoal===flippedIdx && e.campRole==='defender'){
+      e.campGoal=flippedIdx+1<m.points.length?flippedIdx+1:'ehq';
+      const gp=campGoalPos(e);
+      e.anchor={x:gp.x+rand(-4,4),z:gp.z+rand(-3,5)};
+      e.aggro=false; e.dest=null; e.retreatT=7;
+    } else if(!toPlayer && e.campGoal===flippedIdx && e.campRole==='counter'){
+      let goal='phq';
+      for(let i=flippedIdx-1;i>=0;i--) if(campState.points[i].owner==='player'){ goal=i; break; }
+      e.campGoal=goal;
+      const gp=campGoalPos(e);
+      e.anchor={x:gp.x+rand(-3,3),z:gp.z+rand(-2,3)};
+      e.aggro=true; e.dest=null;
+    }
+  }
+}
+function spawnCounterAttack(pointIdx){
+  if(!campState||S.phase!=='playing') return;
+  const m=M(), def=m.points[pointIdx];
+  if(campState.points[pointIdx].owner!=='player') return; // already lost
+  const owned=Math.max(1,campOwnedCount());
+  const comp=m.counterWaves[Math.min(owned,4)]||m.counterWaves[1];
+  const spawnZ=Math.max(-MAPZ()+3,def.z-19);
+  comp.forEach((type,i)=>{
+    const e=makeUnit('enemy',type,def.x+rand(-7,7)+(i%2?3:-3),spawnZ+rand(-2,2));
+    e.campGoal=pointIdx; e.campRole='counter'; e.aggro=true;
+    e.anchor={x:def.x+rand(-3,3),z:def.z+rand(-2,3)};
+  });
+  banner('⚠ COUNTER-ATTACK ON '+def.name.toUpperCase(),2600);
+  showHint('Counter-attack heading for '+def.name+' from the north — hold the ring or fall back to cover. If they take it, your income and forward deployment there are gone.',5600);
+  sfx('horn');
+}
+function campaignSim(dt){
+  const m=M();
+  const countIn=(list,x,z,r)=>alive(list).filter(u=>
+    Math.hypot(u.group.position.x-x,u.group.position.z-z)<r).length;
+  // ---- control points ----
+  m.points.forEach((def,i)=>{
+    const pt=campState.points[i];
+    const pIn=countIn(units,def.x,def.z,def.radius);
+    const eIn=countIn(enemies,def.x,def.z,def.radius);
+    pt.contested=pIn>0&&eIn>0;
+    if(pIn>0&&eIn===0&&pt.owner!=='player'){
+      pt.progress=Math.min(100,pt.progress+m.captureRatePerUnit*Math.min(3,pIn)*dt);
+      if(pt.progress>=100){
+        pt.owner='player'; pt.progress=100; S.pointsCaptured++;
+        pt.counterT=m.counterDelaySec;
+        banner('⚑ '+def.name.toUpperCase()+' CAPTURED · '+campOwnedCount()+'/'+m.points.length,2600);
+        showHint(def.name+' is yours: income up to +'+campIncome().toFixed(1)+'/s and you can now deploy in its blue ring. A counter-attack is coming — keep soldiers here or nearby.',6200);
+        sfx('horn'); campRetargetEnemies(i,true);
+        if(campOwnedCount()===m.points.length)
+          showHint('All points held! Push on and capture the ENEMY HQ ring at the far north end.',6200);
+      }
+    } else if(eIn>0&&pIn===0&&pt.owner==='player'){
+      pt.progress=Math.max(0,pt.progress-m.enemyCaptureRatePerUnit*Math.min(3,eIn)*dt);
+      if(pt.progress<=0){
+        pt.owner='enemy'; pt.progress=0; pt.counterT=0;
+        banner('⚠ '+def.name.toUpperCase()+' RETAKEN BY THE ENEMY',2800);
+        showHint(def.name+' has fallen back to the enemy. Income and forward deployment there are lost — retake it to restore the line.',6200);
+        sfx('horn'); campRetargetEnemies(i,false);
+      }
+    } else if(pt.owner!=='player'&&pIn===0&&pt.progress>0){
+      pt.progress=Math.max(0,pt.progress-1.2*dt); // abandoned push decays
+    }
+    if(pt.counterT>0){
+      pt.counterT-=dt;
+      if(pt.counterT<=0) spawnCounterAttack(i);
+    }
+  });
+  // ---- enemy HQ (only once every point is held) ----
+  const allHeld=campOwnedCount()===m.points.length;
+  const ehqP=countIn(units,m.enemyHQ.x,m.enemyHQ.z,m.enemyHQ.radius);
+  const ehqE=countIn(enemies,m.enemyHQ.x,m.enemyHQ.z,m.enemyHQ.radius);
+  if(allHeld&&ehqP>0&&ehqE===0)
+    campState.enemyHQProg=Math.min(100,campState.enemyHQProg+m.captureRatePerUnit*Math.min(3,ehqP)*dt);
+  else if(!allHeld) campState.enemyHQProg=Math.max(0,campState.enemyHQProg-2*dt);
+  // ---- player HQ ----
+  const phqP=countIn(units,m.playerHQ.x,m.playerHQ.z,m.playerHQ.radius);
+  const phqE=countIn(enemies,m.playerHQ.x,m.playerHQ.z,m.playerHQ.radius);
+  if(phqE>0&&phqP===0){
+    const before=campState.playerHQProg;
+    campState.playerHQProg=Math.min(100,campState.playerHQProg+m.enemyCaptureRatePerUnit*Math.min(3,phqE)*dt);
+    if(before<=1&&campState.playerHQProg>1){
+      banner('⚠ YOUR HQ IS UNDER ATTACK',2800); sfx('horn');
+      showHint('Enemies are capturing YOUR HQ in the south — send soldiers back into its ring to stop them!',6200);
+    }
+  } else if(phqE===0) campState.playerHQProg=Math.max(0,campState.playerHQProg-2.5*dt);
+  updateCampVisuals();
+  // ---- win / lose ----
+  if(campState.enemyHQProg>=100)
+    endGame(true,'The enemy HQ has fallen and the whole Long Ridge is yours. The frontline held, commander.');
+  else if(campState.playerHQProg>=100)
+    endGame(false,'Your HQ was overrun. The enemy pushed the line all the way back south.');
+  else if(S.timeLeft<=0)
+    endGame(false,'Time expired — enemy reinforcements sealed the ridge with the HQ still standing.');
+  else if(alive(units).length===0&&S.manpower<CFG.units.gunner.cost)
+    endGame(false,'Your force was wiped out with no manpower to redeploy.');
 }
 
 /* ---------------- audio (synthesised, quiet) ---------------- */
@@ -6093,7 +6581,7 @@ function damage(target, amount, source){
       explosion(target.group.position.clone().setY(2.2),7);
       explosion(target.group.position.clone().setY(1),5);
       S.depotsDown++;
-      S.manpower=Math.min(CFG.economy.maxManpower,S.manpower+CFG.missions.harbour.depotBounty);
+      S.manpower=Math.min(MAXMP(),S.manpower+CFG.missions.harbour.depotBounty);
       for(const u of units) if(u.attackTarget===target){ u.attackTarget=null; clearOrder(u); }
       if(S.depotsDown>=depots.length){
         S.extractOpen=true;
@@ -6118,8 +6606,9 @@ function damage(target, amount, source){
     const p=target.group.position.clone(); p.y=1.1;
     burst(p, target.team==='player'?0xd8e8c8:0xc86a5a, 12, 2.6, 3.4, 0.7, 1.1);
     if(target.team==='enemy'){
-      S.kills++; S.manpower=Math.min(CFG.economy.maxManpower, S.manpower+CFG.economy.bountyPerKill);
+      S.kills++; S.manpower=Math.min(MAXMP(), S.manpower+CFG.economy.bountyPerKill);
     } else {
+      S.unitsLost++;
       selected.delete(target.id);
       showHint(target.conf.label+' down! Keep the healer close and use cover.', 3200);
     }
@@ -6244,8 +6733,8 @@ function steer(u,dt){
   if(u.moving){
     const sp=u.conf.speed*(u.slowT>0?0.45:1);
     p.x+=vx/len*sp*dt; p.z+=vz/len*sp*dt;
-    p.x=clamp(p.x,-CFG.mission.mapHalfX,CFG.mission.mapHalfX);
-    p.z=clamp(p.z,-CFG.mission.mapHalfZ,CFG.mission.mapHalfZ);
+    p.x=clamp(p.x,-MAPX(),MAPX());
+    p.z=clamp(p.z,-MAPZ(),MAPZ());
     if(!u.aimTarget) u.faceAngle=Math.atan2(vx,vz);
     u.walkPhase+=dt*sp*2.1;
   }
@@ -6276,8 +6765,8 @@ function nearCoverPoint(x,z){
   return false;
 }
 function setAutoDest(u,dest){
-  dest={x:clamp(dest.x,-CFG.mission.mapHalfX,CFG.mission.mapHalfX),
-        z:clamp(dest.z,-CFG.mission.mapHalfZ,CFG.mission.mapHalfZ)};
+  dest={x:clamp(dest.x,-MAPX(),MAPX()),
+        z:clamp(dest.z,-MAPZ(),MAPZ())};
   if(u.orderKind==='auto'&&u.finalDest&&(u.dest||(u.pathQueue&&u.pathQueue.length))
      &&Math.hypot(u.finalDest.x-dest.x,u.finalDest.z-dest.z)<2.6) return;
   const path=computePath(u.group.position,dest);
@@ -6318,8 +6807,8 @@ function firingPosition(u,target){
   let best=null,bestScore=1e9;
   for(let i=0;i<10;i++){
     const a=i/10*Math.PI*2;
-    const x=clamp(tp.x+Math.sin(a)*want,-CFG.mission.mapHalfX,CFG.mission.mapHalfX);
-    const z=clamp(tp.z+Math.cos(a)*want,-CFG.mission.mapHalfZ,CFG.mission.mapHalfZ);
+    const x=clamp(tp.x+Math.sin(a)*want,-MAPX(),MAPX());
+    const z=clamp(tp.z+Math.cos(a)*want,-MAPZ(),MAPZ());
     let score=Math.hypot(x-p.x,z-p.z);
     if(nearCoverPoint(x,z)) score-=7;                       // prefer cover
     if(Math.hypot(x-u.anchor.x,z-u.anchor.z)>CFG.auto.leashRadius) score+=25;
@@ -6487,6 +6976,7 @@ function updatePlayerUnit(u,dt){
 function updateEnemy(u,dt){
   const p=u.group.position;
   u.slowT=Math.max(0,u.slowT-dt); u.fireCd-=dt; u.aimTarget=null;
+  if(M().type==='campaign'){ updateCampaignEnemy(u,dt); return; }
   const target=nearest(units,p, u.type==='rusher'?((S.missionId==='harbour'&&!u.aggro)?25:60):(u.aggro?36:u.conf.range+3));
   if(u.type==='rusher'){
     if(target){
@@ -6529,10 +7019,65 @@ function updateEnemy(u,dt){
   steer(u,dt);
 }
 
+/* Campaign enemy AI: defenders hold their point, counter-attackers
+   push to their goal ring and on south if they retake it. They engage
+   players they can see (or who shot them) but don't abandon the line
+   to chase across the map. */
+function updateCampaignEnemy(u,dt){
+  const p=u.group.position;
+  if(u.retreatT>0){
+    u.retreatT-=dt;
+    const near=nearest(units,p,5);
+    if(!near){ // fall back to the next point without turning to fight
+      u.dest=Math.hypot(p.x-u.anchor.x,p.z-u.anchor.z)>1.8?{x:u.anchor.x,z:u.anchor.z}:null;
+      steer(u,dt); return;
+    }
+  }
+  const sight=u.type==='rusher'?26:(u.aggro?30:21);
+  const target=nearest(units,p,sight);
+  const gp=campGoalPos(u);
+  if(u.type==='rusher'){
+    if(target){
+      const d=dist2D(target.group.position,p);
+      u.faceAngle=Math.atan2(target.group.position.x-p.x,target.group.position.z-p.z);
+      if(d>u.conf.range){ u.dest={x:target.group.position.x,z:target.group.position.z}; }
+      else{
+        u.dest=null; u.aimTarget=target;
+        if(u.fireCd<=0){
+          u.flashT=0.06; sfx('eshoot');
+          tracer(muzzleWorld(u),target.group.position.clone().setY(1.3),0xff9a7a);
+          damage(target,u.conf.damage*rand(0.8,1.2)*(nearCover(target)?CFG.combat.coverDamageFactor:1),u);
+          u.fireCd=u.conf.fireInterval;
+        }
+      }
+    } else if(Math.hypot(p.x-u.anchor.x,p.z-u.anchor.z)>1.6){
+      u.dest={x:u.anchor.x,z:u.anchor.z};
+    } else u.dest=null;
+  } else {
+    if(target){
+      const d=dist2D(target.group.position,p);
+      u.aimTarget=target;
+      u.faceAngle=Math.atan2(target.group.position.x-p.x,target.group.position.z-p.z);
+      if(d<=u.conf.range){
+        u.dest=null;
+        if(u.fireCd<=0){ shoot(u,target); u.fireCd=u.conf.fireInterval*rand(0.85,1.2); }
+      } else if(u.aggro||u.campRole==='counter'){
+        u.dest={x:target.group.position.x,z:target.group.position.z};
+        if(nearCover(u)&&d<u.conf.range+7) u.dest=null;
+      } else if(Math.hypot(p.x-u.anchor.x,p.z-u.anchor.z)>2.5){
+        u.dest={x:u.anchor.x,z:u.anchor.z};
+      } else u.dest=null;
+    } else if(Math.hypot(p.x-u.anchor.x,p.z-u.anchor.z)>1.8){
+      u.dest={x:u.anchor.x,z:u.anchor.z};
+    } else u.dest=null;
+  }
+  steer(u,dt);
+}
+
 /* ---------------- simulation step ---------------- */
 function simStep(dt){
   S.elapsed+=dt; S.timeLeft-=dt;
-  S.manpower=Math.min(CFG.economy.maxManpower,S.manpower+(M().regenPerSec||CFG.economy.regenPerSec)*dt);
+  S.manpower=Math.min(MAXMP(),S.manpower+((M().type==='campaign'?campIncome():(M().regenPerSec||CFG.economy.regenPerSec)))*dt);
   for(const k in S.deployCds) S.deployCds[k]=Math.max(0,S.deployCds[k]-dt);
 
   for(const u of units) if(!u.dead) updatePlayerUnit(u,dt);
@@ -6558,8 +7103,7 @@ function simStep(dt){
     S.contested=pIn>0&&eIn>0; S.capturing=pIn>0&&eIn===0;
     if(S.capturing){
       S.capture=Math.min(100,S.capture+CFG.mission.captureRatePerUnit*Math.min(3,pIn)*dt);
-      if(S.hintStep===2) advanceHint();
-    }
+        }
     setCaptureArc(S.capture);
     objRing.material.color.set(S.contested?0xe0503c:(S.capturing?0x9fe870:CFG.colors.objective));
     beacon.material.opacity=S.capturing?0.22:0.12;
@@ -6574,6 +7118,10 @@ function simStep(dt){
     else if(S.timeLeft<=0) endGame(false,'Time expired — enemy reinforcements sealed the ridge.');
     else if(alive(units).length===0 && S.manpower<CFG.units.gunner.cost)
       endGame(false,'Your squad was wiped out with no manpower to redeploy.');
+  } else if(M().type==='campaign'){
+    S.contested=campState.points.some(pt=>pt.contested);
+    S.capturing=false;
+    campaignSim(dt);
   } else {
     // demolition -> extraction
     S.contested=false; S.capturing=false;
@@ -6618,16 +7166,15 @@ function orderMove(point){
   const offs=formationOffsets(sel.length);
   sel.forEach((u,i)=>{
     u.attackTarget=null;
-    const dest={ x:clamp(point.x+offs[i].x,-CFG.mission.mapHalfX,CFG.mission.mapHalfX),
-                 z:clamp(point.z+offs[i].z,-CFG.mission.mapHalfZ,CFG.mission.mapHalfZ) };
+    const dest={ x:clamp(point.x+offs[i].x,-MAPX(),MAPX()),
+                 z:clamp(point.z+offs[i].z,-MAPZ(),MAPZ()) };
     const path=computePath(u.group.position,dest);
     u.dest=path[0]; u.pathQueue=path.slice(1);
     u.finalDest=dest; u.orderKind='move';
     u.anchor={x:dest.x,z:dest.z};
   });
   orderMarker(point.x,point.z,0x8fe89a);
-  sfx('click');
-  if(S.hintStep===1) advanceHint();
+  sfx('click'); advanceHintTo(3);
   if(S.paused) showHint('Move queued — the dotted line shows the route. Resume to execute.',3000);
 }
 function orderAttack(enemy){
@@ -6636,52 +7183,73 @@ function orderAttack(enemy){
   if(!sel.length){ showHint('Healers can\'t attack — select a gunner or grenadier.',3000); return; }
   for(const u of sel){
     u.attackTarget=enemy; u.orderKind='attack'; u.finalDest=null; u.pathQueue=[];
-    u.anchor={x:clamp(enemy.group.position.x,-CFG.mission.mapHalfX,CFG.mission.mapHalfX),
-              z:clamp(enemy.group.position.z,-CFG.mission.mapHalfZ,CFG.mission.mapHalfZ)};
+    u.anchor={x:clamp(enemy.group.position.x,-MAPX(),MAPX()),
+              z:clamp(enemy.group.position.z,-MAPZ(),MAPZ())};
     const tp=enemy.group.position;
     const path=computePath(u.group.position,{x:tp.x,z:tp.z});
     u.dest=path[0]; u.pathQueue=path.slice(1);
   }
   for(const h of healers){
-    const dest={x:enemy.group.position.x,z:clamp(enemy.group.position.z+7,-CFG.mission.mapHalfZ,CFG.mission.mapHalfZ)};
+    const dest={x:enemy.group.position.x,z:clamp(enemy.group.position.z+7,-MAPZ(),MAPZ())};
     const path=computePath(h.group.position,dest);
     h.attackTarget=null; h.dest=path[0]; h.pathQueue=path.slice(1);
     h.finalDest=dest; h.orderKind='move'; h.anchor={x:dest.x,z:dest.z};
   }
   orderMarker(enemy.group.position.x,enemy.group.position.z,0xe0503c);
-  sfx('click');
+  sfx('click'); advanceHintTo(3);
   if(S.paused) showHint('Attack queued — the red line shows the target. Resume to execute.',3000);
 }
 function validDeploy(x,z){
-  if(z<DZ+0.5||z>CFG.mission.mapHalfZ||Math.abs(x)>CFG.mission.mapHalfX) return false;
+  if(Math.abs(x)>MAPX()||Math.abs(z)>MAPZ()) return false;
   for(const o of obstacles) if(Math.hypot(x-o.x,z-o.z)<o.r+0.7) return false;
+  if(M().type==='campaign'){
+    // deploy at your HQ or inside any point you currently hold
+    const m=M();
+    if(Math.hypot(x-m.playerHQ.x,z-m.playerHQ.z)<m.playerHQ.radius+1) return true;
+    return campState&&m.points.some((def,i)=>campState.points[i].owner==='player'
+      &&Math.hypot(x-def.x,z-def.z)<def.radius+1);
+  }
+  if(z<DZ+0.5) return false;
   return true;
+}
+function deployZoneText(){
+  return M().type==='campaign'
+    ? 'a blue ring (your HQ or a point you hold)'
+    : 'the blue deployment zone';
 }
 function deploy(type,x,z){
   if(S.extractOpen){ showHint('Deployment is closed — extraction only. Get your soldiers to the boat!',3600); return false; }
   const conf=CFG.units[type];
   if(S.manpower<conf.cost){ showHint('Not enough manpower for a '+conf.label+' ('+conf.cost+'). It regenerates over time.',3400); return false; }
-  if(alive(units).length>=CFG.economy.maxUnits){ showHint('Squad is at full strength ('+CFG.economy.maxUnits+').',3000); return false; }
+  if(alive(units).length>=MAXUNITS()){ showHint('Squad is at full strength ('+MAXUNITS()+').',3000); return false; }
   if(S.deployCds[type]>0) return false;
-  if(!validDeploy(x,z)){ showHint('Deploy inside the blue zone, clear of obstacles.',3000); return false; }
+  if(!validDeploy(x,z)){ showHint('Deploy inside '+deployZoneText()+', clear of obstacles.',3400); return false; }
   S.manpower-=conf.cost; S.deployCds[type]=CFG.economy.deployCooldownSec; S.deployed++;
   const u=makeUnit('player',type,x,z);
   burst(u.group.position.clone().setY(0.6),0x8fc8e8,14,2.4,3.6,0.6,1);
   orderMarker(x,z,0x8fc8e8); sfx('deploy');
   selected.clear(); selected.add(u.id); updateSelPanel();
-  if(S.hintStep===0) advanceHint();
+  advanceHintTo(1);
   return true;
 }
 function quickDeploy(type){
-  // find a clear spot near the rally point in the deployment zone
-  for(let tries=0;tries<24;tries++){
-    const x=rand(-16,16), z=rand(DZ+2,26);
+  // find a clear spot near the rally point in the deployment zone;
+  // in campaign, rally at the frontmost point you hold (or your HQ)
+  let cx=0, cz=DZ+6, spread=16;
+  if(M().type==='campaign'){
+    const m=M(); let best=null;
+    m.points.forEach((def,i)=>{ if(campState&&campState.points[i].owner==='player') best=def; });
+    const rally=best||m.playerHQ;
+    cx=rally.x; cz=rally.z+3; spread=6;
+  }
+  for(let tries=0;tries<32;tries++){
+    const x=cx+rand(-spread,spread), z=M().type==='campaign'?cz+rand(-4,5):rand(DZ+2,26);
     if(validDeploy(x,z) && !alive(units).some(u=>dist2D(u.group.position,{x,z})<2.2)){
       if(deploy(type,x,z)) return;
       return;
     }
   }
-  showHint('Deployment zone is crowded — tap a card, then tap a clear spot.',3200);
+  showHint('Deployment area is crowded — tap a card, then tap a clear spot in '+deployZoneText()+'.',3400);
 }
 function armDeploy(type){
   if(S.phase!=='playing') return;
@@ -6692,7 +7260,7 @@ function armDeploy(type){
     const conf=CFG.units[type];
     ghostRange.scale.setScalar(conf.range);
     ghostRange.material.color.set(type==='healer'?0x2fae9e:0xffffff);
-    showHint((IS_TOUCH?'Tap':'Left-click')+' ground in the blue zone to deploy the '+conf.label+' · cost '+conf.cost,3600);
+    showHint((IS_TOUCH?'Tap':'Left-click')+' ground in '+deployZoneText()+' to deploy the '+conf.label+' · cost '+conf.cost+(IS_TOUCH?'':' · Esc/right-click cancels'),4200);
   }
   refreshCards();
 }
@@ -6704,19 +7272,17 @@ function buildCards(){
   const order=['healer','gunner','grenadier'];
   order.forEach((type,i)=>{
     const c=CFG.units[type];
-    const b=document.createElement('button');
+    const b=document.createElement('div');
     b.className='card'; b.id='card-'+type;
-    b.setAttribute('aria-label','Deploy '+c.label);
-    b.innerHTML='<span class="key">'+(i+1)+'</span>'+
+    b.innerHTML='<button class="cardMain" aria-label="Deploy '+c.label+', cost '+c.cost+' manpower, then choose a spot">'+
+      '<span class="key">'+(i+1)+'</span>'+
       '<span class="swatch" style="background:#'+c.color.toString(16).padStart(6,'0')+'">'+c.icon+'</span>'+
-      '<h3>'+c.label+'</h3><div class="cost">⬢ '+c.cost+'</div>'+
-      '<div class="role">'+c.role+'<br>Ability: '+c.abilityName+'</div>'+
-      '<span class="quick" data-quick="'+type+'">+ Quick</span><div class="cd"></div>';
-    b.addEventListener('click',e=>{
-      ensureAudio();
-      if(e.target.dataset && e.target.dataset.quick){ quickDeploy(type); return; }
-      armDeploy(type);
-    });
+       '<h3>'+c.label+'</h3><div class="cost" title="Cost: '+c.cost+' manpower">⬢ '+c.cost+'</div>'+
+      '<div class="role">'+c.role+'<br>Ability: '+c.abilityName+'</div></button>'+
+      '<button class="quick" aria-label="Quick-deploy '+c.label+' at the rally point">+ Quick deploy</button>'+
+      '<div class="cd"></div>';
+    b.querySelector('.cardMain').addEventListener('click',()=>{ ensureAudio(); armDeploy(type); });
+    b.querySelector('.quick').addEventListener('click',()=>{ ensureAudio(); quickDeploy(type); });
     wrap.appendChild(b); cardEls[type]=b;
   });
 }
@@ -6724,7 +7290,8 @@ function refreshCards(){
   for(const type in cardEls){
     const el=cardEls[type], c=CFG.units[type];
     el.classList.toggle('armed',S.deployMode===type);
-    el.classList.toggle('cant',S.manpower<c.cost||alive(units).length>=CFG.economy.maxUnits);
+    el.classList.toggle('cant',S.manpower<c.cost||alive(units).length>=MAXUNITS());
+    el.querySelector('.cardMain').setAttribute('aria-pressed',S.deployMode===type?'true':'false');
     const cd=S.deployCds[type]/CFG.economy.deployCooldownSec;
     el.querySelector('.cd').style.width=(cd*100)+'%';
   }
@@ -6742,9 +7309,7 @@ function updateSelPanel(){
     return;
   }
   const types=[...new Set(sel.map(u=>u.conf.label))];
-  title.textContent=sel.length===1?sel[0].conf.label
-    :(window.innerWidth<640?sel.length+' soldiers selected'
-      :sel.length+' soldiers · '+types.join(' + '));
+  title.textContent=sel.length===1?sel[0].conf.label:sel.length+' soldiers selected';
   const hpFrac=sel.reduce((s,u)=>s+u.hp,0)/sel.reduce((s,u)=>s+u.maxHp,0);
   $('selHp').style.width=(hpFrac*100)+'%';
   $('selHp').style.background=hpFrac>0.5?'#7ec850':(hpFrac>0.25?'#e8b84d':'#e0503c');
@@ -6752,14 +7317,16 @@ function updateSelPanel(){
   info.textContent=sel.length===1
     ? 'HP '+Math.ceil(first.hp)+' / '+first.maxHp+(nearCover(first)?' · in cover':'')+
       (first.buffT>0?' · suppressing':'')+' · stance '+(first.stance==='auto'?'Auto':'Hold')
-    : 'Combined HP '+Math.ceil(hpFrac*100)+'% · '+(IS_TOUCH?'tap ground':'right-click ground')+' to move as a squad';
+    : types.join(' + ')+' · HP '+Math.ceil(hpFrac*100)+'% · '+(IS_TOUCH?'tap ground':'right-click ground')+' to move';
   const stances=[...new Set(sel.map(u=>u.stance))];
   stanceBtn.disabled=false;
   stanceBtn.textContent='Stance: '+(stances.length>1?'Mixed':(stances[0]==='auto'?'Auto':'Hold'))+' (T)';
   stanceBtn.classList.toggle('hold',stances.length===1&&stances[0]==='hold');
   const ready=sel.filter(u=>u.abilityCd<=0);
   btn.disabled=!ready.length;
-  label.textContent=sel.length===1?first.conf.abilityName+' (Q)':'Abilities (Q) · '+ready.length+' ready';
+  label.textContent=sel.length===1
+    ? first.conf.abilityName+(first.abilityCd>0?' · '+Math.ceil(first.abilityCd)+'s':' (Q)')
+    : 'Abilities (Q) · '+ready.length+'/'+sel.length+' ready';
 }
 let hintTimer=null;
 function showHint(text,ms=3800){
@@ -6774,31 +7341,87 @@ function banner(text,ms=2200){
   bannerTimer=setTimeout(()=>{ b.style.opacity='0'; },ms);
 }
 function hintList(){
-  const move=IS_TOUCH?'Tap ground to move (dotted line = route), tap an enemy to attack.'
-    :'Left-click selects · right-click ground to move (dotted line = route) · right-click an enemy to attack.';
-  const deploy=IS_TOUCH?'Deploy reinforcements: tap a card below, then tap the blue zone.'
-    :'Deploy reinforcements: click a card below, then left-click the blue zone.';
-  const goal=M().type==='capture'
-    ?'Hold the glowing ring to capture. Grenadiers flush enemies out of cover.'
-    :'Destroy the 3 orange depots (right-click / tap a depot to attack it), then extract to the boat.';
-  return [deploy,'Soldier selected. '+move,goal,
-    'Use cover! Soldiers beside crates, containers and sandbags take half rifle damage. Press ❚❚ to pause and plan orders.',
-    'Soldiers are on Auto stance — they seek fights/heals near where you order them. Stance button (T) switches selected soldiers to Hold. Good luck, commander!'];
+  const deploy=IS_TOUCH
+    ? '① Deploy: tap a unit card below, then tap a blue deployment area. Or tap + Quick deploy.'
+    : '① Deploy: click a unit card below (or press 1/2/3), then left-click a blue deployment area. Or use + Quick deploy.';
+  const select=IS_TOUCH
+    ? '② Select: tap one of your soldiers — or tap Select All to command everyone.'
+    : '② Select: left-click a soldier. Shift+left-click adds more, left-drag draws a selection box.';
+  const goal=M().type==='campaign'
+    ? 'Push north and hold the A Village ring to capture it.'
+    : M().type==='capture' ? 'Hold the glowing relay ring to capture it.'
+    : 'Destroy the 3 orange depots, then extract to the boat.';
+  const move=IS_TOUCH
+    ? '③ Move / attack: with soldiers selected, tap ground to move (green dotted line = route), tap an enemy to attack (red line). '+goal
+    : '③ Move / attack: right-click ground to move (green dotted line = route), right-click an enemy to attack (red line). '+goal;
+  const camera=IS_TOUCH
+    ? '④ Camera: drag one finger to pan, pinch to zoom, or use the 📷 Camera pad (top-left). Tap the minimap to jump.'
+    : '④ Camera: right-drag to pan, wheel to zoom, WASD to pan — or hold the arrows on the 📷 Camera pad (top-left). Click the minimap to jump.';
+  const pause=IS_TOUCH
+    ? '⑤ Pause & plan: tap ❚❚ to freeze the battle. Camera, selection and orders still work — queued routes show as dotted lines.'
+    : '⑤ Pause & plan: press Space (or ❚❚) to freeze the battle. Camera, selection and orders still work — queued routes show as dotted lines.';
+  const ability='⑥ Abilities & stance: Q / Ability button fires the selected soldiers\' abilities. Soldiers are on Auto stance (they seek fights/heals near their orders); Stance (T) switches them to Hold — stay put, fire in range only. Cover halves rifle damage. Good luck, commander!';
+  return [deploy,select,move,camera,pause,ability];
+}
+function advanceHintTo(n){
+  if(S.hintStep<n){ S.hintStep=n; if(n<HINTS.length) showHint(HINTS[n],6200); }
+}
+/* Persistent gold bar above the cards: always says what to do next,
+   in touch or mouse wording. Never blocks battlefield taps. */
+function updateContextBar(){
+  const bar=$('contextBar'); if(!bar) return;
+  let text;
+  if(S.phase!=='playing'){
+    text=IS_TOUCH?'Tap a mode to begin · drag moves the camera':'Choose a mode to begin · right-drag moves the camera';
+  } else if(S.deployMode){
+    const c=CFG.units[S.deployMode];
+    text='Deploying '+c.label+' ('+c.cost+') — '+(IS_TOUCH?'tap':'left-click')+' in '+deployZoneText()
+      +(IS_TOUCH?' · tap the card again to cancel':' · Esc / right-click cancels');
+  } else if(S.abilityTargetMode){
+    text='✸ Cluster Grenade — '+(IS_TOUCH?'tap':'left-click')+' the target area'
+      +(IS_TOUCH?'':' · Esc / right-click cancels');
+  } else if(S.paused){
+    text='⏸ Paused — queue orders now ('+(IS_TOUCH?'tap ground / enemy':'right-click ground / enemy')
+      +'), they execute on resume · '+(IS_TOUCH?'tap ▶':'Space')+' to resume';
+  } else if(!selectedUnits().length){
+    text=IS_TOUCH
+      ? 'Tap a soldier to select · drag = camera · pinch = zoom'
+      : 'Left-click a soldier to select (Shift+click adds · drag = box) · right-drag = camera';
+  } else {
+    const n=selectedUnits().length;
+    text=n+' selected — '+(IS_TOUCH
+      ? 'tap ground to move · tap an enemy to attack'
+      : 'right-click ground to move · right-click an enemy to attack · Q ability · T stance');
+  }
+  if(bar.textContent!==text) bar.textContent=text;
 }
 let HINTS=hintList();
-function advanceHint(){
-  S.hintStep++;
-  if(S.hintStep<HINTS.length) showHint(HINTS[S.hintStep],5200);
-}
+function advanceHint(){ advanceHintTo(S.hintStep+1); }
 function fmtTime(s){ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
 let hudT=0;
 function updateHUD(dt){
   hudT-=dt; if(hudT>0) return; hudT=0.15;
   $('mpVal').textContent=Math.floor(S.manpower);
+  $('mpLabel').textContent=M().type==='campaign'
+    ? 'Manpower +'+campIncome().toFixed(1)+'/s' : 'Manpower';
   $('enemyVal').textContent=alive(enemies).length;
   $('timeVal').textContent=fmtTime(S.timeLeft);
   $('timeVal').style.color=S.timeLeft<45?'#ff9a7a':'';
-  if(M().type==='capture'){
+  if(M().type==='campaign'&&campState){
+    const m=M(), owned=campOwnedCount();
+    $('objWord').textContent=campObjectiveText()+' ';
+    $('objPct').textContent=owned+'/'+m.points.length+' pts';
+    const next=campNextPointIdx();
+    const frac=next>=0?(owned+campState.points[next].progress/100)/(m.points.length+1)
+      :(m.points.length+campState.enemyHQProg/100)/(m.points.length+1);
+    $('objBar').style.width=(frac*100)+'%';
+    $('objState').textContent=campState.playerHQProg>1?'· HQ '+Math.floor(campState.playerHQProg)+'% captured!':'';
+    $('objState').style.color='#ff9a7a';
+    const defendIdx=campState.points.findIndex(pt=>pt.owner==='player'&&pt.contested);
+    $('advanceBtn').textContent='Advance ▸ '+(campState.playerHQProg>1?'Your HQ'
+      :defendIdx>=0?m.points[defendIdx].name.replace(/^[A-D] /,'')
+      :next>=0?m.points[next].name.replace(/^[A-D] /,''):'Enemy HQ');
+  } else if(M().type==='capture'){
     $('objWord').textContent='Relay capture ';
     $('objPct').textContent=Math.floor(S.capture)+'%';
     $('objBar').style.width=S.capture+'%';
@@ -6817,7 +7440,7 @@ function updateHUD(dt){
     $('objState').textContent='· to the boat ⚓';
     $('objState').style.color='#8fe8f4';
   }
-  refreshCards(); updateSelPanel();
+  refreshCards(); updateSelPanel(); updateContextBar();
   // ability cooldown fill
   const sel=selectedUnits();
   if(sel.length){
@@ -6829,15 +7452,42 @@ function updateHUD(dt){
 function drawMinimap(){
   const c=$('minimap'), g=c.getContext('2d');
   const W=c.width,H=c.height;
-  const mx=x=>(x+CFG.mission.mapHalfX)/(CFG.mission.mapHalfX*2)*W;
-  const mz=z=>(z+CFG.mission.mapHalfZ)/(CFG.mission.mapHalfZ*2)*H;
+  const mx=x=>(x+MAPX())/(MAPX()*2)*W;
+  const mz=z=>(z+MAPZ())/(MAPZ()*2)*H;
   g.fillStyle=S.missionId==='harbour'?'#26303e':'#33402e'; g.fillRect(0,0,W,H);
   if(S.missionId==='harbour'){ g.fillStyle='#1d3d5c'; g.fillRect(0,0,W,mz(-29)); }
-  g.fillStyle='rgba(63,127,191,.35)';
-  g.fillRect(0,mz(DZ),W,H-mz(DZ));
+  if(M().type==='campaign'&&campState){
+    const m=M(), front=campFrontZ();
+    g.fillStyle='rgba(63,127,191,.28)';
+    g.fillRect(0,mz(front),W,H-mz(front));               // held territory
+    g.strokeStyle='#ffd97a'; g.lineWidth=2;
+    g.beginPath(); g.moveTo(0,mz(front)); g.lineTo(W,mz(front)); g.stroke(); // frontline
+    // road spine
+    g.strokeStyle='rgba(200,180,140,.5)'; g.lineWidth=3;
+    g.beginPath(); g.moveTo(mx(m.playerHQ.x),mz(m.playerHQ.z));
+    for(const def of m.points) g.lineTo(mx(def.x),mz(def.z));
+    g.lineTo(mx(m.enemyHQ.x),mz(m.enemyHQ.z)); g.stroke();
+    m.points.forEach((def,i)=>{
+      const pt=campState.points[i];
+      g.fillStyle=pt.contested?'#ffd97a':(pt.owner==='player'?'#3f9f5f':'#e0503c');
+      g.beginPath(); g.arc(mx(def.x),mz(def.z),9,0,7); g.fill();
+      g.strokeStyle='rgba(255,255,255,.8)'; g.lineWidth=1.4; g.stroke();
+      g.fillStyle='#10150f'; g.font='900 11px Arial'; g.textAlign='center'; g.textBaseline='middle';
+      g.fillText(def.id,mx(def.x),mz(def.z)+0.5);
+    });
+    for(const [hq,col,lab] of [[m.playerHQ,'#3f9f5f','★'],[m.enemyHQ,'#e0503c','★']]){
+      g.fillStyle=col; g.fillRect(mx(hq.x)-8,mz(hq.z)-8,16,16);
+      g.strokeStyle='#fff'; g.lineWidth=1.4; g.strokeRect(mx(hq.x)-8,mz(hq.z)-8,16,16);
+      g.fillStyle='#fff'; g.font='900 11px Arial'; g.textAlign='center'; g.textBaseline='middle';
+      g.fillText(lab,mx(hq.x),mz(hq.z)+0.5);
+    }
+  } else {
+    g.fillStyle='rgba(63,127,191,.35)';
+    g.fillRect(0,mz(DZ),W,H-mz(DZ));
+  }
   if(M().type==='capture'){
     g.strokeStyle='#ffc84d'; g.lineWidth=2.5;
-    g.beginPath(); g.arc(mx(OBJ.x),mz(OBJ.z),OBJ.radius/(CFG.mission.mapHalfX*2)*W,0,7); g.stroke();
+    g.beginPath(); g.arc(mx(OBJ.x),mz(OBJ.z),OBJ.radius/(MAPX()*2)*W,0,7); g.stroke();
     g.fillStyle='#ffd97a'; g.beginPath(); g.arc(mx(OBJ.x),mz(OBJ.z),3.4,0,7); g.fill();
   } else {
     for(const d of depots){
@@ -6849,7 +7499,7 @@ function drawMinimap(){
     }
     const EX=CFG.missions.harbour.extraction;
     g.strokeStyle=S.extractOpen?'#8fe8f4':'rgba(143,232,244,.45)'; g.lineWidth=2.5;
-    g.beginPath(); g.arc(mx(EX.x),mz(EX.z),EX.radius/(CFG.mission.mapHalfX*2)*W,0,7); g.stroke();
+    g.beginPath(); g.arc(mx(EX.x),mz(EX.z),EX.radius/(MAPX()*2)*W,0,7); g.stroke();
     g.fillStyle='#8fe8f4'; g.beginPath(); g.arc(mx(EX.x),mz(EX.z),3.2,0,7); g.fill();
   }
   for(const e of alive(enemies)){ g.fillStyle='#e0503c'; g.beginPath(); g.arc(mx(e.group.position.x),mz(e.group.position.z),3,0,7); g.fill(); }
@@ -6857,17 +7507,34 @@ function drawMinimap(){
     g.fillStyle=selected.has(u.id)?'#ffffff':'#7ec850';
     g.beginPath(); g.arc(mx(u.group.position.x),mz(u.group.position.z),selected.has(u.id)?4:3.2,0,7); g.fill();
   }
-  g.strokeStyle='rgba(255,255,255,.65)'; g.lineWidth=1.6;
-  g.strokeRect(mx(cam.target.x)-15,mz(cam.target.z)-11,30,22);
+  g.strokeStyle='rgba(255,255,255,.75)'; g.lineWidth=1.6;
+  const vw=clamp(cam.dist*1.15/(MAPX()*2)*W,18,W), vh=clamp(cam.dist*0.85/(MAPZ()*2)*H,14,H);
+  g.strokeRect(mx(cam.target.x)-vw/2,mz(cam.target.z)-vh/2,vw,vh);
 }
 
 /* ---------------- game flow ---------------- */
+function layoutSideButtons(){
+  // side buttons sit below the minimap, whose height differs per mode
+  const mm=$('minimap'), label=$('mapLabel');
+  const h=mm.getBoundingClientRect().height||78;
+  const top=(window.innerHeight<=520&&window.innerWidth>window.innerHeight)?62:(window.innerWidth<=640?66:74);
+  label.style.top=(top+h+2)+'px';
+  $('sideBtns').style.top=(top+h+24)+'px';
+}
 function applyMission(id){
   S.missionId=id; selectedMission=id;
-  const m=M();
+  const m=M(); selectedMode=m.mode||'quest';
   ridgeGroup.visible=id==='ridge';
   harbourGroup.visible=id==='harbour';
-  obstacles=id==='ridge'?ridgeObstacles:harbourObstacles;
+  campaignGroup.visible=id==='campaign';
+  obstacles=id==='ridge'?ridgeObstacles:(id==='harbour'?harbourObstacles:campaignObstacles);
+  // minimap shape: campaign map is tall, quest maps are wide
+  const mm=$('minimap');
+  if(m.type==='campaign'){ mm.width=176; mm.height=320;
+    const small=window.innerWidth<640;
+    mm.style.width=small?'72px':'88px'; mm.style.height=small?'132px':'160px'; }
+  else { mm.width=208; mm.height=156; mm.style.width=''; mm.style.height=''; }
+  layoutSideButtons();
   scene.background.set(m.sky); scene.fog.color.set(m.fog);
   scene.fog.near=m.fogNear; scene.fog.far=m.fogFar;
   hemi.color.set(m.hemiSky); hemi.groundColor.set(m.hemiGround); hemi.intensity=m.hemiInt;
@@ -6879,29 +7546,40 @@ function applyMission(id){
   $('briefMission').innerHTML=m.briefing;
   $('card-ridge').classList.toggle('sel',id==='ridge');
   $('card-harbour').classList.toggle('sel',id==='harbour');
+  $('card-campaign').classList.toggle('sel',id==='campaign');
+  $('questCards').style.display=selectedMode==='quest'?'grid':'none';
+  $('campaignCards').style.display=selectedMode==='campaign'?'grid':'none';
+  $('briefTitle').textContent=(selectedMode==='campaign'?'⚔ ':'⚑ ')+m.name.toUpperCase();
   $('startBtn').innerHTML='▶ &nbsp;Start — '+m.name;
   $('advanceBtn').textContent=m.advanceLabel;
   $('briefControls').innerHTML=IS_TOUCH
-    ? '<li><b>Deploy:</b> tap a unit card, then tap ground in the blue deployment zone. (Or use its <b>+ Quick</b> button.)</li>'
+    ? '<li><b>Deploy:</b> tap a unit card, then tap ground in a blue deployment area. (Or use its <b>+ Quick deploy</b> button.)</li>'
       +'<li><b>Select:</b> tap a soldier · <b>Select All</b> button.</li>'
       +'<li><b>Move / attack:</b> with units selected, tap ground to move, tap an enemy'+(m.type==='demolition'?' or a depot':'')+' to attack. A dotted line shows each route — green to move, red to attack.</li>'
       +'<li><b>Pause &amp; plan:</b> ❚❚ button. While paused you can still move the camera, select, and queue orders — their lines show where they will go.</li>'
-      +'<li><b>Camera:</b> drag to pan · pinch to zoom · ⟲ ⟳ to rotate · ⌂ resets.</li>'
+      + '<li><b>Camera:</b> one-finger drag pans · pinch zooms · two-finger drag pans · <b>📷 Camera pad</b> (top-left) has hold-to-pan arrows, zoom, ◎ centre-on-squad and ⌂ reset · tap the <b>minimap</b> to jump there.</li>'
       +'<li><b>Auto stance (default):</b> soldiers seek nearby enemies / wounded allies on their own, leashed to where you last ordered them; your orders always override. <b>Stance (T)</b> toggles <b>Hold</b> (stay put, fire/heal in range only).</li>'
       +'<li><b>Cover matters:</b> soldiers beside crates, containers and walls take half rifle damage. Grenades ignore cover.</li>'
-    : '<li><b>Deploy:</b> click a unit card, then <b>left-click</b> ground in the blue deployment zone. (Or use its <b>+ Quick</b> button.)</li>'
+    : '<li><b>Deploy:</b> click a unit card, then <b>left-click</b> ground in a blue deployment area. (Or use its <b>+ Quick deploy</b> button.)</li>'
       +'<li><b>Select:</b> <b>left-click</b> a soldier · <b>Shift+left-click</b> adds/removes · <b>left-drag</b> box-selects · left-click empty ground deselects.</li>'
       +'<li><b>Move / attack:</b> <b>right-click ground</b> to move there, <b>right-click an enemy</b>'+(m.type==='demolition'?' or a depot':'')+' to attack. A dotted line shows each soldier\'s route — green to move, red to attack.</li>'
       +'<li><b>Pause &amp; plan:</b> ❚❚ button or <b>Space</b>. While paused you can still move the camera, select, and queue orders — their lines show where they will go.</li>'
-      +'<li><b>Camera:</b> <b>right-drag</b> pans (a right-click without dragging is an order) · wheel zooms · WASD / arrows pan · ⟲ ⟳ rotate · ⌂ resets.</li>'
+      + '<li><b>Camera:</b> <b>right-drag</b> pans (a right-click without dragging is an order) · wheel zooms · WASD / arrows pan · <b>📷 Camera pad</b> (top-left) hold-to-pan / zoom / ◎ centre / ⌂ reset · click the <b>minimap</b> to jump there.</li>'
       +'<li><b>Auto stance (default):</b> soldiers seek nearby enemies / wounded allies on their own, leashed to where you last ordered them; your orders always override. <b>Stance (T)</b> toggles <b>Hold</b> (stay put, fire/heal in range only).</li>'
       +'<li><b>Cover matters:</b> soldiers beside crates, containers and walls take half rifle damage. Grenades ignore cover.</li>';
-  $('briefFine').textContent=m.type==='capture'
+  $('briefFine').textContent=m.type==='campaign'
+    ? 'Income: +'+m.regenPerSec.toFixed(1)+'/s base, +'+m.incomePerPoint.toFixed(2)+'/s per point held, plus a bounty per enemy downed. Max '+MAXUNITS()+' soldiers. Keys: 1/2/3 deploy · Q ability · T stance · Space pause · F centre · H help.'
+    : m.type==='capture'
     ? 'Manpower regenerates and is earned per enemy downed. Max 12 soldiers. Keys: 1/2/3 deploy cards · Q ability · Space pause · H help.'
     : 'Manpower regenerates, is earned per enemy downed and per depot destroyed — but deployment closes once extraction opens. Max 12 soldiers. Keys: 1/2/3 deploy cards · Q ability · Space pause · H help.';
-  $('helpObjective').textContent=m.type==='capture'
-    ? 'Relay Ridge: hold the relay ring with your soldiers to raise capture to 100%. If enemies are inside the ring too, capture is contested and pauses. Lose if the timer ends, or your squad is wiped out with too little manpower to redeploy.'
-    : 'Harbour Lights: destroy all 3 orange supply depots (attack them like enemies — grenadiers are excellent), then move at least 3 soldiers into the cyan extraction ring by the boat. Each depot destroyed brings reinforcements, and deployment closes once extraction opens. Lose if the timer ends, or too few soldiers survive to extract.';
+  $('modeFine').textContent=IS_TOUCH
+    ? 'Touch: tap a soldier to select, tap ground to move, drag to move the camera, pinch to zoom.'
+    : 'Mouse: left-click selects, right-click orders, right-drag moves the camera, Space pauses.';
+  $('helpObjective').textContent=m.type==='campaign'
+    ? 'The Long Ridge (Campaign): capture A Village, B Crossroads, C Hilltop and D Depot by holding each ring (more soldiers = faster; enemies in the ring contest it), then capture the enemy HQ ring. Held points raise income and open forward deployment; counter-attacks can retake points and push to your HQ. Lose if your HQ is captured or the 12:00 clock runs out.'
+    : m.type==='capture'
+    ? 'Relay Ridge (Quest): hold the relay ring with your soldiers to raise capture to 100%. If enemies are inside the ring too, capture is contested and pauses. Lose if the timer ends, or your squad is wiped out with too little manpower to redeploy.'
+    : 'Harbour Lights (Quest): destroy all 3 orange supply depots (attack them like enemies — grenadiers are excellent), then move at least 3 soldiers into the cyan extraction ring by the boat. Each depot destroyed brings reinforcements, and deployment closes once extraction opens. Lose if the timer ends, or too few soldiers survive to extract.';
   HINTS=hintList();
 }
 function resetGame(){
@@ -6913,6 +7591,7 @@ function resetGame(){
   S.manpower=m.startManpower; S.capture=0;
   S.timeLeft=m.timeLimitSec; S.elapsed=0;
   S.kills=0; S.deployed=0; S.wavesFired=0; S.paused=false; S.speed=1;
+  S.unitsLost=0; S.pointsCaptured=0;
   S.deployMode=null; S.abilityTargetMode=false; S.hintStep=0;
   S.contested=false; S.capturing=false;
   S.depotsDown=0; S.extractOpen=false; S.extracted=0;
@@ -6929,8 +7608,15 @@ function resetGame(){
   }
   if(extractRing){ extractRing.material.opacity=0.55; extractFill.material.opacity=0.10;
     extractBeacon.material.opacity=0.05; }
-  cam.target.copy(CAM_HOME.target); cam.yaw=CAM_HOME.yaw; cam.dist=CAM_HOME.dist;
-  if(m.type==='capture') spawnInitialEnemies(); else spawnHarbourEnemies();
+  camHome();
+  if(m.type==='campaign'){
+    campState={ points:m.points.map(()=>({owner:'enemy',progress:0,contested:false,counterT:0})),
+      playerHQProg:0, enemyHQProg:0 };
+    spawnCampaignEnemies(); updateCampVisuals();
+  } else {
+    campState=null;
+    if(m.type==='capture') spawnInitialEnemies(); else spawnHarbourEnemies();
+  }
   let first=null;
   for(const [type,x,z] of m.startUnits){
     const u=makeUnit('player',type,x,z);
@@ -6949,11 +7635,25 @@ function startGame(){
   $('endOverlay').style.display='none';
   $('helpOverlay').style.display='none';
   showHint(HINTS[0],6000);
-  banner(M().type==='capture'?'CAPTURE THE RELAY':'DESTROY THE DEPOTS',2200);
+  banner(M().type==='campaign'?'⚔ PUSH NORTH — TAKE A VILLAGE':(M().type==='capture'?'CAPTURE THE RELAY':'DESTROY THE DEPOTS'),2400);
   sfx('horn');
   updateHUD(1);
 }
-function showMissionSelect(){
+function showModeStep(){
+  $('modeStep').style.display='block';
+  $('levelStep').style.display='none';
+}
+function showLevelStep(mode){
+  selectedMode=mode;
+  // pick a sensible default level for the mode if current one isn't in it
+  const inMode=CFG.missions[selectedMission]&&CFG.missions[selectedMission].mode===mode;
+  const id=inMode?selectedMission:(mode==='campaign'?'campaign':'ridge');
+  $('modeStep').style.display='none';
+  $('levelStep').style.display='block';
+  applyMission(id);
+  if(S.phase!=='playing'){ resetGame(); S.phase='brief'; updateHUD(1); }
+}
+function showMissionSelect(step){
   resumeMission=S.missionId;
   if(S.phase==='playing'&&!S.paused) setPaused(true);
   $('resumeBtn').style.display=S.phase==='playing'?'block':'none';
@@ -6961,6 +7661,7 @@ function showMissionSelect(){
   $('helpOverlay').style.display='none';
   $('briefOverlay').style.display='flex';
   applyMission(S.missionId);
+  if(step==='levels') showLevelStep(selectedMode); else showModeStep();
   // preview the selected mission's world behind the sheet (fresh state if not mid-game)
   if(S.phase!=='playing'){ resetGame(); S.phase='brief'; }
 }
@@ -6970,21 +7671,26 @@ function endGame(won,text){
   $('endTitle').textContent=won?'★ VICTORY':'MISSION FAILED';
   $('endTitle').style.color=won?'#ffd97a':'#ff9a7a';
   $('endText').textContent=text;
-  const progress=M().type==='capture'?'Capture '+Math.floor(S.capture)+'%'
+  const progress=M().type==='campaign'
+    ? 'Points held '+campOwnedCount()+'/'+M().points.length+' · Points captured '+S.pointsCaptured
+      +' · Enemy HQ '+Math.floor(campState.enemyHQProg)+'% · Your HQ '+Math.floor(campState.playerHQProg)+'% captured'
+    : M().type==='capture'?'Capture '+Math.floor(S.capture)+'%'
     :'Depots '+S.depotsDown+'/'+depots.length+' · Extracted '+S.extracted+'/'+S.extractRequired;
   $('endStats').textContent=progress+' · Enemies downed '+S.kills+
+    ' · Soldiers lost '+S.unitsLost+
     ' · Soldiers deployed '+(S.deployed+M().startUnits.length)+' · Time '+fmtTime(S.elapsed)+
     ' · Squad standing '+alive(units).length;
   $('endOverlay').style.display='flex';
   sfx(won?'win':'lose');
   if(won) for(let i=0;i<5;i++)
-    setTimeout(()=>burst(V3((M().type==='capture'?OBJ.x:CFG.missions.harbour.extraction.x)+rand(-7,7),rand(4,8),(M().type==='capture'?OBJ.z:CFG.missions.harbour.extraction.z)+rand(-7,7)),
+    setTimeout(()=>burst(V3((M().type==='campaign'?M().enemyHQ.x:(M().type==='capture'?OBJ.x:CFG.missions.harbour.extraction.x))+rand(-7,7),rand(4,8),(M().type==='campaign'?M().enemyHQ.z:(M().type==='capture'?OBJ.z:CFG.missions.harbour.extraction.z))+rand(-7,7)),
       [0xffd97a,0x7ec850,0x7fe8c8][i%3],26,4.5,3,1.1,1.1,-4),i*220);
 }
 function setPaused(p){
   if(S.phase!=='playing') return;
   S.paused=p; updatePauseUI();
-  if(p) showHint('Paused. Camera, selection and orders still work — they execute on resume.',4200);
+  if(p){ if(S.hintStep===4) advanceHintTo(5);
+    else showHint('Paused. Camera, selection and orders still work — they execute on resume.',4200); }
 }
 function updatePauseUI(){
   $('pauseBtn').textContent=S.paused?'▶':'❚❚';
@@ -7049,7 +7755,7 @@ function selectFriendly(u,shift){
   } else { selected.clear(); selected.add(u.id); }
   updateSelPanel(); sfx('click');
   orderMarker(u.group.position.x,u.group.position.z,0xffd97a);
-  if(S.hintStep===1&&selected.size) advanceHint();
+  if(selected.size) advanceHintTo(2);
 }
 /* LEFT click (mouse): select only — never moves a unit. */
 function handleLeftClick(x,y,shift){
@@ -7115,7 +7821,23 @@ cvs.addEventListener('pointerdown',e=>{
       button:e.button,shift:e.shiftKey,alt:e.altKey,pointerType:e.pointerType};
   }
 });
+let hoverT=0;
 cvs.addEventListener('pointermove',e=>{
+  // hover cursor (mouse only): pointer=select, crosshair=attack/target,
+  // copy=valid deploy spot, not-allowed=invalid deploy spot
+  if(e.pointerType==='mouse'&&pointers.size===0&&S.phase==='playing'){
+    const now=performance.now();
+    if(now-hoverT>60){ hoverT=now;
+      let cur='default';
+      if(S.deployMode){ const gp=groundPoint(e.clientX,e.clientY);
+        cur=gp&&validDeploy(gp.x,gp.z)?'copy':'not-allowed'; }
+      else if(S.abilityTargetMode) cur='crosshair';
+      else if(pickUnit(e.clientX,e.clientY,units)) cur='pointer';
+      else if(selectedUnits().length&&(pickUnit(e.clientX,e.clientY,enemies)||pickDepot(e.clientX,e.clientY))) cur='crosshair';
+      else if(selectedUnits().length) cur='pointer';
+      cvs.style.cursor=cur;
+    }
+  }
   // ghost preview follows pointer in deploy / ability-target mode
   if((S.deployMode||S.abilityTargetMode)&&S.phase==='playing'){
     const gp=groundPoint(e.clientX,e.clientY);
@@ -7147,7 +7869,7 @@ cvs.addEventListener('pointermove',e=>{
       gesture.kind='box';
     else gesture.kind='pan';
   }
-  if(gesture.kind==='pan') panCamera(dx,dy);
+  if(gesture.kind==='pan'){ panCamera(dx,dy); cvs.style.cursor='grabbing'; }
   else if(gesture.kind==='rotate') cam.yaw-=dx*0.008;
   else if(gesture.kind==='box'){
     const b=$('boxSel');
@@ -7159,6 +7881,7 @@ cvs.addEventListener('pointermove',e=>{
   }
 });
 function panCamera(dx,dy){
+  if(S.hintStep===3) advanceHintTo(4);
   const scale=cam.dist/620;
   const sin=Math.sin(cam.yaw), cos=Math.cos(cam.yaw);
   cam.target.x-=(dx*cos-dy*sin)*scale;
@@ -7187,15 +7910,17 @@ function endPointer(e,cancelled){
       if(sx>=x1&&sx<=x2&&sy>=y1&&sy<=y2) selected.add(u.id);
     }
     updateSelPanel(); sfx('click');
-    if(S.hintStep===1&&selected.size) advanceHint();
+    if(selected.size) advanceHintTo(2);
   }
   $('boxSel').style.display='none';
+  cvs.style.cursor='default';
   if(pointers.size===0) gesture=null;
 }
 cvs.addEventListener('pointerup',e=>endPointer(e,false));
 cvs.addEventListener('pointercancel',e=>endPointer(e,true));
 cvs.addEventListener('wheel',e=>{
   e.preventDefault();
+  if(S.hintStep===3) advanceHintTo(4);
   cam.dist*=e.deltaY>0?1.1:0.9;
 },{passive:false});
 
@@ -7204,7 +7929,11 @@ window.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase();
   if(k===' '){ e.preventDefault(); if(S.phase==='playing') setPaused(!S.paused); return; }
   keysDown.add(k);
+  if(k==='h'){ toggleHelp(); return; }
+  if(k==='m'){ toggleMute(); return; }
+  if(k==='escape'&&$('helpOverlay').style.display==='flex'){ toggleHelp(); return; }
   if(S.phase!=='playing') return;
+  if(k==='f') centreOnSquad();
   if(k==='p') setPaused(!S.paused);
   else if(k==='1') armDeploy('healer');
   else if(k==='2') armDeploy('gunner');
@@ -7212,25 +7941,40 @@ window.addEventListener('keydown',e=>{
   else if(k==='q') triggerAbilities();
   else if(k==='t') toggleStance();
   else if(k==='a'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); selectAll(); }
-  else if(k==='h') toggleHelp();
-  else if(k==='m') toggleMute();
   else if(k===',') cam.yaw+=0.35;
   else if(k==='.') cam.yaw-=0.35;
   else if(k==='+'||k==='=') cam.dist*=0.88;
   else if(k==='-') cam.dist*=1.14;
   else if(k==='escape'){
-    S.deployMode=null; S.abilityTargetMode=false; ghost.visible=false;
-    selected.clear(); updateSelPanel(); refreshCards();
+    if(S.deployMode||S.abilityTargetMode){
+      S.deployMode=null; S.abilityTargetMode=false; ghost.visible=false; refreshCards();
+      showHint('Cancelled.',1400);
+    } else { selected.clear(); updateSelPanel(); }
+    updateContextBar();
   }
 });
 window.addEventListener('keyup',e=>keysDown.delete(e.key.toLowerCase()));
+const camHeld=new Set();
+function centreOnSquad(){
+  const list=alive(units);
+  if(!list.length){ camHome(); return; }
+  cam.target.x=list.reduce((s,u)=>s+u.group.position.x,0)/list.length;
+  cam.target.z=list.reduce((s,u)=>s+u.group.position.z,0)/list.length;
+  if(S.hintStep===3) advanceHintTo(4);
+  sfx('click');
+}
 function keyboardPan(dt){
-  const sp=30*dt, sin=Math.sin(cam.yaw), cos=Math.cos(cam.yaw);
+  const sp=32*dt, sin=Math.sin(cam.yaw), cos=Math.cos(cam.yaw);
   let fx=0,fz=0;
-  if(keysDown.has('w')||keysDown.has('arrowup')) fz-=1;
-  if(keysDown.has('s')||keysDown.has('arrowdown')) fz+=1;
-  if(keysDown.has('a')||keysDown.has('arrowleft')) fx-=1;
-  if(keysDown.has('d')||keysDown.has('arrowright')) fx+=1;
+  if(keysDown.has('w')||keysDown.has('arrowup')||camHeld.has('up')) fz-=1;
+  if(keysDown.has('s')||keysDown.has('arrowdown')||camHeld.has('down')) fz+=1;
+  if(keysDown.has('a')||keysDown.has('arrowleft')||camHeld.has('left')) fx-=1;
+  if(keysDown.has('d')||keysDown.has('arrowright')||camHeld.has('right')) fx+=1;
+  if(camHeld.has('zoomIn')) cam.dist*=Math.pow(0.35,dt);
+  if(camHeld.has('zoomOut')) cam.dist*=Math.pow(2.6,dt);
+  if(camHeld.has('rotL')) cam.yaw+=1.5*dt;
+  if(camHeld.has('rotR')) cam.yaw-=1.5*dt;
+  if((fx||fz||camHeld.size)&&S.hintStep===3) advanceHintTo(4);
   if(fx||fz){
     // rotate input into camera space: W = away from camera, D = screen right
     cam.target.x+=(fx*cos-fz*sin)*sp;
@@ -7239,6 +7983,7 @@ function keyboardPan(dt){
 }
 
 function toggleStance(){
+  if(S.hintStep===5) advanceHintTo(6);
   const sel=selectedUnits();
   if(!sel.length){ showHint('Select a soldier first, then toggle stance.',3000); return; }
   const next=sel.some(u=>u.stance==='auto')?'hold':'auto';
@@ -7252,9 +7997,10 @@ function selectAll(){
   selected.clear();
   for(const u of alive(units)) selected.add(u.id);
   updateSelPanel(); sfx('click');
-  if(S.hintStep===1) advanceHint();
+  advanceHintTo(2);
 }
 function triggerAbilities(){
+  if(S.hintStep===5) advanceHintTo(6);
   const sel=selectedUnits();
   if(!sel.length){ showHint('Select a soldier first, then use the ability.',3000); return; }
   const gren=sel.find(u=>u.type==='grenadier'&&u.abilityCd<=0);
@@ -7273,27 +8019,34 @@ function toggleHelp(){
   const h=$('helpOverlay');
   const open=h.style.display!=='flex';
   h.style.display=open?'flex':'none';
+  $('helpCloseBtn').textContent=S.phase==='playing'?'Back to Battle':'Back';
   if(open&&S.phase==='playing'&&!S.paused){ setPaused(true); S.helpPaused=true; }
   else if(!open&&S.helpPaused){ S.helpPaused=false; setPaused(false); }
 }
 function toggleMute(){
   S.muted=!S.muted;
-  $('muteBtn').textContent=S.muted?'✕':'♪';
-  $('muteBtn').style.opacity=S.muted?'0.55':'1';
+  $('muteBtn').innerHTML=(S.muted?'✕':'♪')+'<span>'+(S.muted?'Muted':'Sound')+'</span>';
+  $('muteBtn').style.opacity=S.muted?'0.6':'1';
 }
 
 /* buttons */
 $('startBtn').addEventListener('click',startGame);
 $('restartBtn').addEventListener('click',()=>{ selectedMission=S.missionId; startGame(); });
-$('endMissionsBtn').addEventListener('click',()=>{ ensureAudio(); showMissionSelect(); });
-$('missionsBtn').addEventListener('click',()=>{ ensureAudio(); showMissionSelect(); });
+$('endMissionsBtn').addEventListener('click',()=>{ ensureAudio(); showMissionSelect('levels'); });
+$('endModesBtn').addEventListener('click',()=>{ ensureAudio(); showMissionSelect('modes'); });
+$('missionsBtn').addEventListener('click',()=>{ ensureAudio(); showMissionSelect('modes'); });
+$('modeQuest').addEventListener('click',()=>{ ensureAudio(); sfx('click'); showLevelStep('quest'); });
+$('modeCampaign').addEventListener('click',()=>{ ensureAudio(); sfx('click'); showLevelStep('campaign'); });
+$('backToModesBtn').addEventListener('click',()=>{ ensureAudio(); sfx('click'); showModeStep(); });
+$('briefHelpBtn').addEventListener('click',()=>{ ensureAudio(); toggleHelp(); });
+$('levelHelpBtn').addEventListener('click',()=>{ ensureAudio(); toggleHelp(); });
 $('resumeBtn').addEventListener('click',()=>{
   ensureAudio();
   applyMission(resumeMission);
   $('briefOverlay').style.display='none';
   if(S.phase==='playing') setPaused(false);
 });
-for(const id of ['ridge','harbour']){
+for(const id of ['ridge','harbour','campaign']){
   $('card-'+id).addEventListener('click',()=>{
     ensureAudio(); sfx('click');
     applyMission(id);
@@ -7310,7 +8063,21 @@ $('abilityBtn').addEventListener('click',()=>{ ensureAudio(); triggerAbilities()
 $('advanceBtn').addEventListener('click',()=>{
   ensureAudio();
   if(!selectedUnits().length){ selectAll(); }
-  if(M().type==='capture'){
+  if(M().type==='campaign'){
+    const m=M();
+    // defend a contested held point first, else push to the next point / HQ
+    const defendIdx=campState.points.findIndex(pt=>pt.owner==='player'&&pt.contested);
+    const next=campNextPointIdx();
+    let tx,tz,label;
+    if(campState.playerHQProg>1){ tx=m.playerHQ.x; tz=m.playerHQ.z; label='your HQ'; }
+    else if(defendIdx>=0){ tx=m.points[defendIdx].x; tz=m.points[defendIdx].z; label=m.points[defendIdx].name; }
+    else if(next>=0){ tx=m.points[next].x; tz=m.points[next].z+m.points[next].radius-2.2; label=m.points[next].name; }
+    else { tx=m.enemyHQ.x; tz=m.enemyHQ.z+m.enemyHQ.radius-2.2; label='the enemy HQ'; }
+    orderMove({x:tx,z:tz});
+    $('advanceBtn').textContent='Advance ▸ '+label.replace(/^[A-D] /,'');
+    cam.target.x=lerp(cam.target.x,tx,0.55);
+    cam.target.z=lerp(cam.target.z,tz,0.55);
+  } else if(M().type==='capture'){
     orderMove({x:OBJ.x,z:OBJ.z+OBJ.radius-2.2});
     cam.target.x=lerp(cam.target.x,OBJ.x,0.55);
     cam.target.z=lerp(cam.target.z,OBJ.z+6,0.55);
@@ -7332,19 +8099,49 @@ $('advanceBtn').addEventListener('click',()=>{
     cam.target.z=lerp(cam.target.z,aliveDepots[0].group.position.z+6,0.5);
   }
 });
-$('camBtn').addEventListener('click',()=>{
-  cam.target.copy(CAM_HOME.target); cam.yaw=CAM_HOME.yaw; cam.dist=CAM_HOME.dist; sfx('click');
+/* camera pad: hold arrows/zoom/rotate, tap centre/reset; collapsible */
+function setCamCollapsed(collapsed){
+  $('camCluster').classList.toggle('collapsed',collapsed);
+  $('camToggle').setAttribute('aria-expanded',collapsed?'false':'true');
+  $('camToggle').textContent=collapsed?'📷 Camera ▸':'📷 Camera ▾';
+}
+$('camToggle').addEventListener('click',()=>{
+  ensureAudio(); sfx('click');
+  setCamCollapsed(!$('camCluster').classList.contains('collapsed'));
 });
-$('rotLBtn').addEventListener('click',()=>{ cam.yaw+=0.45; });
-$('rotRBtn').addEventListener('click',()=>{ cam.yaw-=0.45; });
+for(const btn of document.querySelectorAll('#camPad button')){
+  const action=btn.dataset.cam;
+  const press=e=>{
+    e.preventDefault(); ensureAudio(); btn.classList.add('held');
+    if(action==='centre') centreOnSquad();
+    else if(action==='reset'){ camHome(); if(S.hintStep===3) advanceHintTo(4); sfx('click'); }
+    else camHeld.add(action);
+  };
+  const release=()=>{ btn.classList.remove('held'); camHeld.delete(action); };
+  btn.addEventListener('pointerdown',press);
+  btn.addEventListener('pointerup',release);
+  btn.addEventListener('pointerleave',release);
+  btn.addEventListener('pointercancel',release);
+  btn.addEventListener('contextmenu',e=>e.preventDefault());
+}
 $('muteBtn').addEventListener('click',toggleMute);
 $('helpBtn').addEventListener('click',toggleHelp);
 $('helpCloseBtn').addEventListener('click',toggleHelp);
-$('minimap').addEventListener('pointerdown',e=>{
+let minimapDrag=false;
+function minimapJump(e){
   const r=e.target.getBoundingClientRect();
-  cam.target.x=((e.clientX-r.left)/r.width-0.5)*CFG.mission.mapHalfX*2;
-  cam.target.z=((e.clientY-r.top)/r.height-0.5)*CFG.mission.mapHalfZ*2;
+  cam.target.x=clamp(((e.clientX-r.left)/r.width-0.5)*MAPX()*2,-MAPX(),MAPX());
+  cam.target.z=clamp(((e.clientY-r.top)/r.height-0.5)*MAPZ()*2,-MAPZ(),MAPZ());
+  if(S.hintStep===3) advanceHintTo(4);
+}
+$('minimap').addEventListener('pointerdown',e=>{
+  e.preventDefault(); minimapDrag=true;
+  try{ e.target.setPointerCapture(e.pointerId); }catch(err){}
+  minimapJump(e);
 });
+$('minimap').addEventListener('pointermove',e=>{ if(minimapDrag) minimapJump(e); });
+$('minimap').addEventListener('pointerup',()=>{ minimapDrag=false; });
+$('minimap').addEventListener('pointercancel',()=>{ minimapDrag=false; });
 
 /* ---------------- animation / render loop ---------------- */
 function animateUnit(u,dt){
@@ -7392,7 +8189,8 @@ function frame(now){
     if(S.phase==='brief'){
       idleT+=dt;
       cam.yaw=Math.sin(idleT*0.07)*0.22;
-      cam.target.z=2+Math.sin(idleT*0.05)*5;
+      const home=M().camHome||{z:4};
+      cam.target.z=home.z+Math.sin(idleT*0.05)*5;
     }
     keyboardPan(dt);
     applyCamera();
@@ -7449,13 +8247,18 @@ function frame(now){
       }
       if(harbourWater) harbourWater.position.y=-0.35+Math.sin(now*0.0009)*0.07;
     }
+    if(S.missionId==='campaign'){
+      campPoints.forEach((vis,i)=>{ vis.flag.flag.rotation.y=Math.sin(now*0.004+i*1.3)*0.35; });
+      if(campHQVis.player) campHQVis.player.flag.flag.rotation.y=Math.sin(now*0.004)*0.35;
+      if(campHQVis.enemy) campHQVis.enemy.flag.flag.rotation.y=Math.sin(now*0.004+2)*0.35;
+    }
     for(const u of units) animateUnit(u,S.paused?0:dt);
     for(const e of enemies) animateUnit(e,S.paused?0:dt);
     // prune long-dead
     for(const list of [units,enemies])
       for(let i=list.length-1;i>=0;i--)
         if(list[i].dead&&list[i].deathT>4.2){ scene.remove(list[i].group); list.splice(i,1); }
-    if(S.phase==='playing') updateHUD(dt);
+    if(S.phase==='playing'&&$('briefOverlay').style.display==='none') updateHUD(dt);
     renderer.render(scene,camera);
   }catch(err){
     const b=$('errBox'); b.style.display='block';
@@ -7466,10 +8269,14 @@ function frame(now){
 /* ---------------- boot ---------------- */
 buildCards();
 buildHarbourWorld();
+buildCampaignWorld();
+window.__layoutSide=layoutSideButtons;
 applyMission('ridge');
 resetGame();               // battlefield + starting pair visible behind briefing
 S.phase='brief';
-updateHUD(1);
+showModeStep();
+setCamCollapsed(IS_TOUCH||window.innerWidth<700);
+updateHUD(1); updateContextBar();
 requestAnimationFrame(frame);
 </script>
 </body>
