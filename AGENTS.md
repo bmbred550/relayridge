@@ -28,7 +28,26 @@ This repository is a single self-contained game. Read this before editing.
 4. **Preserve Total War-style pause.** Pausing freezes units, projectiles,
    and timers, but camera movement, selection, and queued orders must keep
    working while paused, executing on resume.
-5. **Touch and mouse both matter.** Test deployment (card → tap ground),
+5. **Preserve RTS mouse controls and route lines.** Left-click selects
+   (Shift toggles, left-drag box-selects), right-click ground moves,
+   right-click enemy/depot attacks, right-drag pans the camera without
+   issuing an order, and the context menu stays suppressed. Manual orders
+   draw a dotted route line (green move / red attack) with a destination
+   marker, routed around cover, shrinking as the unit advances, and visible
+   for orders queued while paused.
+6. **Preserve squad auto-AI.** Units default to Auto stance: gunners/
+   grenadiers seek enemies within the aggro radius and move into range
+   (grenadiers kite and avoid splashing allies), healers seek the most
+   wounded ally from behind and follow the squad when nobody is hurt, all
+   leashed to their last ordered anchor. Manual orders override auto;
+   Hold stance (Stance button / T) keeps units in place firing/healing in
+   range only. Radii and stance defaults live in `GAME_CONFIG`.
+7. **Both missions must keep working.** Mission 1 Relay Ridge
+   (capture-and-hold, daytime) and Mission 2 Harbour Lights (dusk dockyard:
+   destroy 3 depots, then extract at least 3 soldiers; deployment closes
+   when extraction opens). Missions are defined in `GAME_CONFIG`; briefing,
+   HUD, minimap, win/lose, restart, and mission select are mission-aware.
+8. **Touch and mouse both matter.** Test deployment (card → tap ground),
    selection, move/attack orders, ability buttons, pause, and camera
    pan/zoom at a phone portrait size as well as desktop. HUD elements must
    not block battlefield taps.
