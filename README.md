@@ -36,23 +36,3 @@ so positioning matters.
 Open `index.html` in any modern browser, on phone or desktop. No build step,
 no server, no internet needed — everything (including Three.js) is inlined in
 the single file.
-
-## Publish on GitHub Pages
-
-1. Create a new **public** repository on github.com (for example
-   `relay-ridge`).
-2. Unzip the package and upload the **files inside it** to the repository
-   root — `index.html`, `README.md`, `AGENTS.md`, `GRAPHICS.md`, `.nojekyll`.
-   Do not upload the zip itself; GitHub will not unzip it.
-3. In the repository, go to **Settings → Pages**.
-4. Under "Build and deployment", choose **Deploy from a branch**, branch
-   `main`, folder `/ (root)`, and save.
-5. After a minute or two, GitHub shows your playable link, usually
-   `https://<your-username>.github.io/relay-ridge/`.
-
-## Editing
-
-Balance and mission settings live in one documented `GAME_CONFIG` block near
-the top of the game script in `index.html` — unit HP, damage, range, cost,
-cooldowns, enemy counts, and colours. See `AGENTS.md` for guidance for AI
-tools and `GRAPHICS.md` for changing the look.
